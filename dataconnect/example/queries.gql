@@ -1,0 +1,80 @@
+mutation CreateBusRoute(
+    $destination: String!
+    $estimatedDuration: String!
+    $origin: String!
+    $operatorName: String
+) @auth(level: USER) {
+    busRoute_insert(
+        data: {
+            destination: $destination
+            estimatedDuration: $estimatedDuration
+            origin: $origin
+            operatorName: $operatorName
+            createdAt_expr: "request.time"
+        }
+    )
+}
+
+query ListAvailableRooms(
+    $capacity: Int!
+    $checkInDate: Date!
+    $checkOutDate: Date!
+) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+    rooms(
+        where: {
+            capacity: {ge: $capacity}
+        }
+    ) {
+        id
+        name
+        description
+        capacity
+        pricePerNight
+        amenities
+        roomBookings_on_room(
+            where: {
+                checkInDate: {le: $checkOutDate}
+                checkOutDate: {ge: $checkInDate}
+            }
+        ) {
+            id
+        }
+    }
+}
+
+mutation BookRoom(
+    $roomId: UUID!
+    $checkInDate: Date!
+    $checkOutDate: Date!
+    $numberOfGuests: Int
+    $totalPrice: Float!
+) @auth(level: USER) {
+    roomBooking_insert(
+        data: {
+            roomId: $roomId
+            userId_expr: "auth.uid"
+            checkInDate: $checkInDate
+            checkOutDate: $checkOutDate
+            numberOfGuests: $numberOfGuests
+            totalPrice: $totalPrice
+            bookingStatus: "confirmed"
+            createdAt_expr: "request.time"
+        }
+    )
+}
+
+query GetUserBusTickets @auth(level: USER) {
+  busTickets(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    busSchedule {
+      departureTime
+      arrivalTime
+      busRoute {
+        origin
+        destination
+      }
+    }
+    seatNumber
+    pricePaid
+  }
+}

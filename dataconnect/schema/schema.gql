@@ -1,0 +1,60 @@
+type User @table {
+  username: String!
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+}
+
+type Room @table {
+  name: String!
+  description: String!
+  pricePerNight: Float!
+  capacity: Int!
+  locationAddress: String!
+  createdAt: Timestamp!
+  amenities: [String]
+  imageUrl: String
+}
+
+type RoomBooking @table {
+  user: User!
+  room: Room!
+  checkInDate: Date!
+  checkOutDate: Date!
+  totalPrice: Float!
+  bookingStatus: String!
+  createdAt: Timestamp!
+  numberOfGuests: Int
+}
+
+type BusRoute @table {
+  origin: String!
+  destination: String!
+  estimatedDuration: String!
+  createdAt: Timestamp!
+  operatorName: String
+}
+
+type BusSchedule @table {
+  busRoute: BusRoute!
+  departureTime: Timestamp!
+  arrivalTime: Timestamp!
+  travelDate: Date!
+  price: Float!
+  availableSeats: Int!
+  totalSeats: Int!
+  createdAt: Timestamp!
+}
+
+type BusTicket @table {
+  user: User!
+  busSchedule: BusSchedule!
+  seatNumber: Int!
+  pricePaid: Float!
+  bookingStatus: String!
+  createdAt: Timestamp!
+  passengerName: String
+}

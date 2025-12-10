@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user is the Owner
+    // Currently checks for your specific email.
+    // To check Firestore data, you would need to enable cross-service access.
+    function isOwner() {
+      return isAuthenticated() && (
+        request.auth.token.email == 'saamarasingha@gmail.com'
+        // || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.roles.hasAny(['owner'])
+      );
+    }
+
+    // Helper function to check if the file is an image or PDF
+    function isValidFile() {
+      return request.resource.contentType.matches('image/.*') 
+             || request.resource.contentType.matches('application/pdf');
+    }
+
+    // Helper to check file size (e.g., max 5MB)
+    function isValidSize() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Establishments: Allow authenticated users to upload registration docs, images, menus, etc.
+    match /establishments/{folderId}/{fileName} {
+      allow read: if true; 
+      allow write: if isAuthenticated() 
+                   && isValidFile()
+                   && isValidSize();
+    }
+
+    // Rooms: Allow authenticated users to upload room photos
+    match /rooms/{folderId}/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                   && isValidFile()
+                   && isValidSize();
+    }
+
+    // User Profiles: Allow users to upload their own profile pictures
+    match /users/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.uid == userId
+                   && isValidFile()
+                   && isValidSize();
+    }
+    
+    // Banners: ONLY OWNER (saamarasingha@gmail.com) can upload
+    match /banners/{fileName} {
+      allow read: if true;
+      allow write: if isOwner() 
+                   && isValidFile()
+                   && isValidSize();
+    }
+
+    // Default fallback (deny everything else)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

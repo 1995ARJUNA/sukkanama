@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "492173817578",
+    "project_id": "studio-2495714306-79322",
+    "storage_bucket": "studio-2495714306-79322.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492173817578:android:40b844a76ccf8af4a28993",
+        "android_client_info": {
+          "package_name": "com.company.sukkanama.sukkanama"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "492173817578-fbf34nr3vqouih53h6d5toskkv3h01gq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.company.sukkanama.sukkanama",
+            "certificate_hash": "c8508128895e6129ca3a7885ac1a1f5a3285497f"
+          }
+        },
+        {
+          "client_id": "492173817578-jl7q7cp772d153b2kdc73k660q74pugi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDuoOjIYoQq8A6pVVe4LlaCvQKYrZNemo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "492173817578-jl7q7cp772d153b2kdc73k660q74pugi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "492173817578-4pe974hpcspmhvrkbgcgkkl6ft8vd7u8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.company.sukkanamaroom.sukkanamaRoom"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492173817578:android:1f47277d7a6df53fa28993",
+        "android_client_info": {
+          "package_name": "com.company.sukkanama_room"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "492173817578-tfq3joj8pdkl3qnkv168g6a89upfk0ir.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.company.sukkanama_room",
+            "certificate_hash": "c8508128895e6129ca3a7885ac1a1f5a3285497f"
+          }
+        },
+        {
+          "client_id": "492173817578-jl7q7cp772d153b2kdc73k660q74pugi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDuoOjIYoQq8A6pVVe4LlaCvQKYrZNemo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "492173817578-jl7q7cp772d153b2kdc73k660q74pugi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "492173817578-4pe974hpcspmhvrkbgcgkkl6ft8vd7u8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.company.sukkanamaroom.sukkanamaRoom"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

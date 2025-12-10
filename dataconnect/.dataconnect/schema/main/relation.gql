@@ -1,0 +1,1008 @@
+extend type BusRoute {
+  """
+  ✨ List `BusSchedule` objects in a one-to-many relationship (where `BusSchedule`.`busRoute` is this object).
+  """
+  busSchedules_on_busRoute(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BusSchedule_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BusSchedule_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BusSchedule_Having
+  ): [BusSchedule!]! @fdc_generated(from: "BusSchedule.busRoute", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "BusRoute", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `BusRoute` table.
+  """
+  _count: Int! @fdc_generated(from: "BusRoute.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `destination` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  destination_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.destination", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `estimatedDuration` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  estimatedDuration_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.estimatedDuration", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `operatorName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  operatorName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.operatorName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusRoute` table where the `origin` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  origin_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute.origin", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `BusRoute` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "BusRoute.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `BusRoute` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "BusRoute.createdAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "BusRoute.id", purpose: GLOBAL_ID)
+}
+extend type BusSchedule {
+  """
+  ✨ List `BusTicket` objects in a one-to-many relationship (where `BusTicket`.`busSchedule` is this object).
+  """
+  busTickets_on_busSchedule(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BusTicket_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BusTicket_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BusTicket_Having
+  ): [BusTicket!]! @fdc_generated(from: "BusTicket.busSchedule", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "BusSchedule", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table.
+  """
+  _count: Int! @fdc_generated(from: "BusSchedule.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `arrivalTime` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  arrivalTime_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.arrivalTime", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `availableSeats` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  availableSeats_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.availableSeats", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `busRouteId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  busRouteId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.busRouteId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `departureTime` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  departureTime_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.departureTime", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `price` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  price_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.price", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `totalSeats` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  totalSeats_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.totalSeats", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusSchedule` table where the `travelDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  travelDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule.travelDate", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `availableSeats` field in the `BusSchedule` table.
+  """
+  availableSeats_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "BusSchedule.availableSeats", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `price` field in the `BusSchedule` table.
+  """
+  price_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusSchedule.price", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `totalSeats` field in the `BusSchedule` table.
+  """
+  totalSeats_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "BusSchedule.totalSeats", purpose: QUERY_SUM)
+  """
+  ✨ Average the `availableSeats` field in the `BusSchedule` table.
+  """
+  availableSeats_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusSchedule.availableSeats", purpose: QUERY_AVG)
+  """
+  ✨ Average the `price` field in the `BusSchedule` table.
+  """
+  price_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusSchedule.price", purpose: QUERY_AVG)
+  """
+  ✨ Average the `totalSeats` field in the `BusSchedule` table.
+  """
+  totalSeats_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusSchedule.totalSeats", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `arrivalTime` field in the `BusSchedule` table.
+  """
+  arrivalTime_min: Timestamp @fdc_generated(from: "BusSchedule.arrivalTime", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `availableSeats` field in the `BusSchedule` table.
+  """
+  availableSeats_min: Int @fdc_generated(from: "BusSchedule.availableSeats", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `createdAt` field in the `BusSchedule` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "BusSchedule.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `departureTime` field in the `BusSchedule` table.
+  """
+  departureTime_min: Timestamp @fdc_generated(from: "BusSchedule.departureTime", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `price` field in the `BusSchedule` table.
+  """
+  price_min: Float @fdc_generated(from: "BusSchedule.price", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `totalSeats` field in the `BusSchedule` table.
+  """
+  totalSeats_min: Int @fdc_generated(from: "BusSchedule.totalSeats", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `travelDate` field in the `BusSchedule` table.
+  """
+  travelDate_min: Date @fdc_generated(from: "BusSchedule.travelDate", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `arrivalTime` field in the `BusSchedule` table.
+  """
+  arrivalTime_max: Timestamp @fdc_generated(from: "BusSchedule.arrivalTime", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `availableSeats` field in the `BusSchedule` table.
+  """
+  availableSeats_max: Int @fdc_generated(from: "BusSchedule.availableSeats", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `createdAt` field in the `BusSchedule` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "BusSchedule.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `departureTime` field in the `BusSchedule` table.
+  """
+  departureTime_max: Timestamp @fdc_generated(from: "BusSchedule.departureTime", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `price` field in the `BusSchedule` table.
+  """
+  price_max: Float @fdc_generated(from: "BusSchedule.price", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `totalSeats` field in the `BusSchedule` table.
+  """
+  totalSeats_max: Int @fdc_generated(from: "BusSchedule.totalSeats", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `travelDate` field in the `BusSchedule` table.
+  """
+  travelDate_max: Date @fdc_generated(from: "BusSchedule.travelDate", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "BusSchedule.id", purpose: GLOBAL_ID)
+}
+extend type BusTicket {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "BusTicket", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `BusTicket` table.
+  """
+  _count: Int! @fdc_generated(from: "BusTicket.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `bookingStatus` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  bookingStatus_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.bookingStatus", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `busScheduleId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  busScheduleId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.busScheduleId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `passengerName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  passengerName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.passengerName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `pricePaid` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  pricePaid_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.pricePaid", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `seatNumber` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  seatNumber_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.seatNumber", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `BusTicket` table where the `userId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  userId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket.userId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `pricePaid` field in the `BusTicket` table.
+  """
+  pricePaid_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusTicket.pricePaid", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `seatNumber` field in the `BusTicket` table.
+  """
+  seatNumber_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "BusTicket.seatNumber", purpose: QUERY_SUM)
+  """
+  ✨ Average the `pricePaid` field in the `BusTicket` table.
+  """
+  pricePaid_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusTicket.pricePaid", purpose: QUERY_AVG)
+  """
+  ✨ Average the `seatNumber` field in the `BusTicket` table.
+  """
+  seatNumber_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "BusTicket.seatNumber", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `createdAt` field in the `BusTicket` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "BusTicket.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `pricePaid` field in the `BusTicket` table.
+  """
+  pricePaid_min: Float @fdc_generated(from: "BusTicket.pricePaid", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `seatNumber` field in the `BusTicket` table.
+  """
+  seatNumber_min: Int @fdc_generated(from: "BusTicket.seatNumber", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `BusTicket` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "BusTicket.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `pricePaid` field in the `BusTicket` table.
+  """
+  pricePaid_max: Float @fdc_generated(from: "BusTicket.pricePaid", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `seatNumber` field in the `BusTicket` table.
+  """
+  seatNumber_max: Int @fdc_generated(from: "BusTicket.seatNumber", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "BusTicket.id", purpose: GLOBAL_ID)
+}
+extend type Room {
+  """
+  ✨ List `RoomBooking` objects in a one-to-many relationship (where `RoomBooking`.`room` is this object).
+  """
+  roomBookings_on_room(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: RoomBooking_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [RoomBooking_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: RoomBooking_Having
+  ): [RoomBooking!]! @fdc_generated(from: "RoomBooking.room", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Room", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Room` table.
+  """
+  _count: Int! @fdc_generated(from: "Room.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `capacity` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  capacity_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.capacity", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `description` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  description_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.description", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `imageUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  imageUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.imageUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `locationAddress` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  locationAddress_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.locationAddress", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `name` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  name_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.name", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Room` table where the `pricePerNight` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  pricePerNight_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Room.pricePerNight", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `capacity` field in the `Room` table.
+  """
+  capacity_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "Room.capacity", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `pricePerNight` field in the `Room` table.
+  """
+  pricePerNight_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Room.pricePerNight", purpose: QUERY_SUM)
+  """
+  ✨ Average the `capacity` field in the `Room` table.
+  """
+  capacity_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Room.capacity", purpose: QUERY_AVG)
+  """
+  ✨ Average the `pricePerNight` field in the `Room` table.
+  """
+  pricePerNight_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Room.pricePerNight", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `capacity` field in the `Room` table.
+  """
+  capacity_min: Int @fdc_generated(from: "Room.capacity", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `createdAt` field in the `Room` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "Room.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `pricePerNight` field in the `Room` table.
+  """
+  pricePerNight_min: Float @fdc_generated(from: "Room.pricePerNight", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `capacity` field in the `Room` table.
+  """
+  capacity_max: Int @fdc_generated(from: "Room.capacity", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `createdAt` field in the `Room` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "Room.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `pricePerNight` field in the `Room` table.
+  """
+  pricePerNight_max: Float @fdc_generated(from: "Room.pricePerNight", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Room.id", purpose: GLOBAL_ID)
+}
+extend type RoomBooking {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "RoomBooking", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table.
+  """
+  _count: Int! @fdc_generated(from: "RoomBooking.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `bookingStatus` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  bookingStatus_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.bookingStatus", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `checkInDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  checkInDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.checkInDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `checkOutDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  checkOutDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.checkOutDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `numberOfGuests` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  numberOfGuests_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.numberOfGuests", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `roomId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  roomId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.roomId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `totalPrice` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  totalPrice_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.totalPrice", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RoomBooking` table where the `userId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  userId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking.userId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `numberOfGuests` field in the `RoomBooking` table.
+  """
+  numberOfGuests_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "RoomBooking.numberOfGuests", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `totalPrice` field in the `RoomBooking` table.
+  """
+  totalPrice_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "RoomBooking.totalPrice", purpose: QUERY_SUM)
+  """
+  ✨ Average the `numberOfGuests` field in the `RoomBooking` table.
+  """
+  numberOfGuests_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "RoomBooking.numberOfGuests", purpose: QUERY_AVG)
+  """
+  ✨ Average the `totalPrice` field in the `RoomBooking` table.
+  """
+  totalPrice_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "RoomBooking.totalPrice", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `checkInDate` field in the `RoomBooking` table.
+  """
+  checkInDate_min: Date @fdc_generated(from: "RoomBooking.checkInDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `checkOutDate` field in the `RoomBooking` table.
+  """
+  checkOutDate_min: Date @fdc_generated(from: "RoomBooking.checkOutDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `createdAt` field in the `RoomBooking` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "RoomBooking.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `numberOfGuests` field in the `RoomBooking` table.
+  """
+  numberOfGuests_min: Int @fdc_generated(from: "RoomBooking.numberOfGuests", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `totalPrice` field in the `RoomBooking` table.
+  """
+  totalPrice_min: Float @fdc_generated(from: "RoomBooking.totalPrice", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `checkInDate` field in the `RoomBooking` table.
+  """
+  checkInDate_max: Date @fdc_generated(from: "RoomBooking.checkInDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `checkOutDate` field in the `RoomBooking` table.
+  """
+  checkOutDate_max: Date @fdc_generated(from: "RoomBooking.checkOutDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `createdAt` field in the `RoomBooking` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "RoomBooking.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `numberOfGuests` field in the `RoomBooking` table.
+  """
+  numberOfGuests_max: Int @fdc_generated(from: "RoomBooking.numberOfGuests", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `totalPrice` field in the `RoomBooking` table.
+  """
+  totalPrice_max: Float @fdc_generated(from: "RoomBooking.totalPrice", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "RoomBooking.id", purpose: GLOBAL_ID)
+}
+extend type User {
+  """
+  ✨ List `BusTicket` objects in a one-to-many relationship (where `BusTicket`.`user` is this object).
+  """
+  busTickets_on_user(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: BusTicket_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [BusTicket_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: BusTicket_Having
+  ): [BusTicket!]! @fdc_generated(from: "BusTicket.user", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `RoomBooking` objects in a one-to-many relationship (where `RoomBooking`.`user` is this object).
+  """
+  roomBookings_on_user(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: RoomBooking_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [RoomBooking_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: RoomBooking_Having
+  ): [RoomBooking!]! @fdc_generated(from: "RoomBooking.user", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "User", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `User` table.
+  """
+  _count: Int! @fdc_generated(from: "User.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `email` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  email_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.email", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `firstName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  firstName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.firstName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `lastName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  lastName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.lastName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `passwordHash` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  passwordHash_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.passwordHash", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `phoneNumber` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  phoneNumber_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.phoneNumber", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `username` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  username_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.username", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `User` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `User` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "User.id", purpose: GLOBAL_ID)
+}

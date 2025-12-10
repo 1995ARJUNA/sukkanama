@@ -1,0 +1,2438 @@
+"""
+✨ `BusRoute_KeyOutput` returns the primary key fields of table type `BusRoute`.
+
+It has the same format as `BusRoute_Key`, but is only used as mutation return value.
+"""
+scalar BusRoute_KeyOutput
+"""
+✨ `BusSchedule_KeyOutput` returns the primary key fields of table type `BusSchedule`.
+
+It has the same format as `BusSchedule_Key`, but is only used as mutation return value.
+"""
+scalar BusSchedule_KeyOutput
+"""
+✨ `BusTicket_KeyOutput` returns the primary key fields of table type `BusTicket`.
+
+It has the same format as `BusTicket_Key`, but is only used as mutation return value.
+"""
+scalar BusTicket_KeyOutput
+"""
+✨ `Room_KeyOutput` returns the primary key fields of table type `Room`.
+
+It has the same format as `Room_Key`, but is only used as mutation return value.
+"""
+scalar Room_KeyOutput
+"""
+✨ `RoomBooking_KeyOutput` returns the primary key fields of table type `RoomBooking`.
+
+It has the same format as `RoomBooking_Key`, but is only used as mutation return value.
+"""
+scalar RoomBooking_KeyOutput
+"""
+✨ `User_KeyOutput` returns the primary key fields of table type `User`.
+
+It has the same format as `User_Key`, but is only used as mutation return value.
+"""
+scalar User_KeyOutput
+"""
+✨ Generated data input type for table 'BusRoute'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input BusRoute_Data {
+  """
+  ✨ Generated from Field `BusRoute`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusRoute`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `BusRoute`.`destination` of type `String!`
+  """
+  destination: String
+  """
+  ✨ `_expr` server value variant of `destination` (✨ Generated from Field `BusRoute`.`destination` of type `String!`)
+  """
+  destination_expr: String_Expr
+  """
+  ✨ Generated from Field `BusRoute`.`estimatedDuration` of type `String!`
+  """
+  estimatedDuration: String
+  """
+  ✨ `_expr` server value variant of `estimatedDuration` (✨ Generated from Field `BusRoute`.`estimatedDuration` of type `String!`)
+  """
+  estimatedDuration_expr: String_Expr
+  """
+  ✨ Generated from Field `BusRoute`.`operatorName` of type `String`
+  """
+  operatorName: String
+  """
+  ✨ `_expr` server value variant of `operatorName` (✨ Generated from Field `BusRoute`.`operatorName` of type `String`)
+  """
+  operatorName_expr: String_Expr
+  """
+  ✨ Generated from Field `BusRoute`.`origin` of type `String!`
+  """
+  origin: String
+  """
+  ✨ `_expr` server value variant of `origin` (✨ Generated from Field `BusRoute`.`origin` of type `String!`)
+  """
+  origin_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'BusRoute'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusRoute_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [BusRoute_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: BusRoute_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [BusRoute_Filter!]
+  """
+  ✨ Generated from Field `BusRoute`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`destination` of type `String!`
+  """
+  destination: String_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`estimatedDuration` of type `String!`
+  """
+  estimatedDuration: String_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`operatorName` of type `String`
+  """
+  operatorName: String_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`origin` of type `String!`
+  """
+  origin: String_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`busSchedules_on_busRoute` of type `[BusSchedule!]!`
+  """
+  busSchedules_on_busRoute: BusSchedule_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'BusRoute'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input BusRoute_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [BusRoute_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: BusRoute_Filter
+}
+"""
+✨ Generated having input type for table 'BusRoute'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusRoute_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [BusRoute_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: BusRoute_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [BusRoute_Having!]
+  """
+  ✨ Generated from Field `BusRoute`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`destination_count` of type `Int!`
+  """
+  destination_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`estimatedDuration_count` of type `Int!`
+  """
+  estimatedDuration_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`operatorName_count` of type `Int!`
+  """
+  operatorName_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`origin_count` of type `Int!`
+  """
+  origin_count: Int_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'BusRoute'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input BusRoute_Key {
+  """
+  ✨ Generated from Field `BusRoute`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusRoute`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'BusRoute'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input BusRoute_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: BusRoute_Filter
+}
+"""
+✨ Generated order input type for table 'BusRoute'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input BusRoute_Order {
+  """
+  ✨ Generated from Field `BusRoute`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`destination` of type `String!`
+  """
+  destination: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`estimatedDuration` of type `String!`
+  """
+  estimatedDuration: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`operatorName` of type `String`
+  """
+  operatorName: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`origin` of type `String!`
+  """
+  origin: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`destination_count` of type `Int!`
+  """
+  destination_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`estimatedDuration_count` of type `Int!`
+  """
+  estimatedDuration_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`operatorName_count` of type `Int!`
+  """
+  operatorName_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`origin_count` of type `Int!`
+  """
+  origin_count: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `BusRoute`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'BusSchedule'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input BusSchedule_Data {
+  """
+  ✨ Generated from Field `BusSchedule`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusSchedule`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusSchedule`.`busRouteId` of type `UUID!`
+  """
+  busRouteId: UUID
+  """
+  ✨ `_expr` server value variant of `busRouteId` (✨ Generated from Field `BusSchedule`.`busRouteId` of type `UUID!`)
+  """
+  busRouteId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusSchedule`.`busRoute` of type `BusRoute!`
+  """
+  busRoute: BusRoute_Key
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`
+  """
+  arrivalTime: Timestamp
+  """
+  ✨ `_expr` server value variant of `arrivalTime` (✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`)
+  """
+  arrivalTime_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `arrivalTime` (✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`)
+  """
+  arrivalTime_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `arrivalTime` (✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`)
+  """
+  arrivalTime_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats` of type `Int!`
+  """
+  availableSeats: Int
+  """
+  ✨ `_expr` server value variant of `availableSeats` (✨ Generated from Field `BusSchedule`.`availableSeats` of type `Int!`)
+  """
+  availableSeats_expr: Int_Expr
+  """
+  ✨ `_update` server value variant of `availableSeats` (✨ Generated from Field `BusSchedule`.`availableSeats` of type `Int!`)
+  """
+  availableSeats_update: [Int_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`
+  """
+  departureTime: Timestamp
+  """
+  ✨ `_expr` server value variant of `departureTime` (✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`)
+  """
+  departureTime_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `departureTime` (✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`)
+  """
+  departureTime_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `departureTime` (✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`)
+  """
+  departureTime_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`price` of type `Float!`
+  """
+  price: Float
+  """
+  ✨ `_expr` server value variant of `price` (✨ Generated from Field `BusSchedule`.`price` of type `Float!`)
+  """
+  price_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `price` (✨ Generated from Field `BusSchedule`.`price` of type `Float!`)
+  """
+  price_update: [Float_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats` of type `Int!`
+  """
+  totalSeats: Int
+  """
+  ✨ `_expr` server value variant of `totalSeats` (✨ Generated from Field `BusSchedule`.`totalSeats` of type `Int!`)
+  """
+  totalSeats_expr: Int_Expr
+  """
+  ✨ `_update` server value variant of `totalSeats` (✨ Generated from Field `BusSchedule`.`totalSeats` of type `Int!`)
+  """
+  totalSeats_update: [Int_Update!]
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`
+  """
+  travelDate: Date
+  """
+  ✨ `_date` server value variant of `travelDate` (✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`)
+  """
+  travelDate_date: Date_Relative
+  """
+  ✨ `_expr` server value variant of `travelDate` (✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`)
+  """
+  travelDate_expr: Date_Expr
+  """
+  ✨ `_update` server value variant of `travelDate` (✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`)
+  """
+  travelDate_update: [Date_Update!]
+}
+"""
+✨ Generated filter input type for table 'BusSchedule'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusSchedule_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [BusSchedule_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: BusSchedule_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [BusSchedule_Filter!]
+  """
+  ✨ Generated from Field `BusSchedule`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`busRouteId` of type `UUID!`
+  """
+  busRouteId: UUID_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`busRoute` of type `BusRoute!`
+  """
+  busRoute: BusRoute_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`
+  """
+  arrivalTime: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats` of type `Int!`
+  """
+  availableSeats: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`
+  """
+  departureTime: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price` of type `Float!`
+  """
+  price: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats` of type `Int!`
+  """
+  totalSeats: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`
+  """
+  travelDate: Date_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`busTickets_on_busSchedule` of type `[BusTicket!]!`
+  """
+  busTickets_on_busSchedule: BusTicket_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'BusSchedule'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input BusSchedule_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [BusSchedule_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: BusSchedule_Filter
+}
+"""
+✨ Generated having input type for table 'BusSchedule'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusSchedule_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [BusSchedule_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: BusSchedule_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [BusSchedule_Having!]
+  """
+  ✨ Generated from Field `BusSchedule`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_count` of type `Int!`
+  """
+  arrivalTime_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_count` of type `Int!`
+  """
+  availableSeats_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`busRouteId_count` of type `Int!`
+  """
+  busRouteId_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_count` of type `Int!`
+  """
+  departureTime_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price_count` of type `Int!`
+  """
+  price_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_count` of type `Int!`
+  """
+  totalSeats_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_count` of type `Int!`
+  """
+  travelDate_count: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_sum` of type `Int`
+  """
+  availableSeats_sum: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price_sum` of type `Float`
+  """
+  price_sum: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_sum` of type `Int`
+  """
+  totalSeats_sum: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_avg` of type `Float`
+  """
+  availableSeats_avg: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price_avg` of type `Float`
+  """
+  price_avg: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_avg` of type `Float`
+  """
+  totalSeats_avg: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_min` of type `Timestamp`
+  """
+  arrivalTime_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_min` of type `Int`
+  """
+  availableSeats_min: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_min` of type `Timestamp`
+  """
+  departureTime_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price_min` of type `Float`
+  """
+  price_min: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_min` of type `Int`
+  """
+  totalSeats_min: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_min` of type `Date`
+  """
+  travelDate_min: Date_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_max` of type `Timestamp`
+  """
+  arrivalTime_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_max` of type `Int`
+  """
+  availableSeats_max: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_max` of type `Timestamp`
+  """
+  departureTime_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`price_max` of type `Float`
+  """
+  price_max: Float_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_max` of type `Int`
+  """
+  totalSeats_max: Int_Filter
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_max` of type `Date`
+  """
+  travelDate_max: Date_Filter
+}
+"""
+✨ Generated key input type for table 'BusSchedule'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input BusSchedule_Key {
+  """
+  ✨ Generated from Field `BusSchedule`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusSchedule`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'BusSchedule'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input BusSchedule_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: BusSchedule_Filter
+}
+"""
+✨ Generated order input type for table 'BusSchedule'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input BusSchedule_Order {
+  """
+  ✨ Generated from Field `BusSchedule`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`busRouteId` of type `UUID!`
+  """
+  busRouteId: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`busRoute` of type `BusRoute!`
+  """
+  busRoute: BusRoute_Order
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime` of type `Timestamp!`
+  """
+  arrivalTime: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats` of type `Int!`
+  """
+  availableSeats: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime` of type `Timestamp!`
+  """
+  departureTime: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price` of type `Float!`
+  """
+  price: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats` of type `Int!`
+  """
+  totalSeats: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate` of type `Date!`
+  """
+  travelDate: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_count` of type `Int!`
+  """
+  arrivalTime_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_count` of type `Int!`
+  """
+  availableSeats_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`busRouteId_count` of type `Int!`
+  """
+  busRouteId_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_count` of type `Int!`
+  """
+  departureTime_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price_count` of type `Int!`
+  """
+  price_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_count` of type `Int!`
+  """
+  totalSeats_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_count` of type `Int!`
+  """
+  travelDate_count: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_sum` of type `Int`
+  """
+  availableSeats_sum: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price_sum` of type `Float`
+  """
+  price_sum: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_sum` of type `Int`
+  """
+  totalSeats_sum: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_avg` of type `Float`
+  """
+  availableSeats_avg: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price_avg` of type `Float`
+  """
+  price_avg: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_avg` of type `Float`
+  """
+  totalSeats_avg: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_min` of type `Timestamp`
+  """
+  arrivalTime_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_min` of type `Int`
+  """
+  availableSeats_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_min` of type `Timestamp`
+  """
+  departureTime_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price_min` of type `Float`
+  """
+  price_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_min` of type `Int`
+  """
+  totalSeats_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_min` of type `Date`
+  """
+  travelDate_min: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`arrivalTime_max` of type `Timestamp`
+  """
+  arrivalTime_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`availableSeats_max` of type `Int`
+  """
+  availableSeats_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`departureTime_max` of type `Timestamp`
+  """
+  departureTime_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`price_max` of type `Float`
+  """
+  price_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`totalSeats_max` of type `Int`
+  """
+  totalSeats_max: OrderDirection
+  """
+  ✨ Generated from Field `BusSchedule`.`travelDate_max` of type `Date`
+  """
+  travelDate_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'BusTicket'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input BusTicket_Data {
+  """
+  ✨ Generated from Field `BusTicket`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusTicket`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusTicket`.`busScheduleId` of type `UUID!`
+  """
+  busScheduleId: UUID
+  """
+  ✨ `_expr` server value variant of `busScheduleId` (✨ Generated from Field `BusTicket`.`busScheduleId` of type `UUID!`)
+  """
+  busScheduleId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusTicket`.`userId` of type `UUID!`
+  """
+  userId: UUID
+  """
+  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `BusTicket`.`userId` of type `UUID!`)
+  """
+  userId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `BusTicket`.`busSchedule` of type `BusSchedule!`
+  """
+  busSchedule: BusSchedule_Key
+  """
+  ✨ Generated from Field `BusTicket`.`user` of type `User!`
+  """
+  user: User_Key
+  """
+  ✨ Generated from Field `BusTicket`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: String
+  """
+  ✨ `_expr` server value variant of `bookingStatus` (✨ Generated from Field `BusTicket`.`bookingStatus` of type `String!`)
+  """
+  bookingStatus_expr: String_Expr
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `BusTicket`.`passengerName` of type `String`
+  """
+  passengerName: String
+  """
+  ✨ `_expr` server value variant of `passengerName` (✨ Generated from Field `BusTicket`.`passengerName` of type `String`)
+  """
+  passengerName_expr: String_Expr
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid` of type `Float!`
+  """
+  pricePaid: Float
+  """
+  ✨ `_expr` server value variant of `pricePaid` (✨ Generated from Field `BusTicket`.`pricePaid` of type `Float!`)
+  """
+  pricePaid_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `pricePaid` (✨ Generated from Field `BusTicket`.`pricePaid` of type `Float!`)
+  """
+  pricePaid_update: [Float_Update!]
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber` of type `Int!`
+  """
+  seatNumber: Int
+  """
+  ✨ `_expr` server value variant of `seatNumber` (✨ Generated from Field `BusTicket`.`seatNumber` of type `Int!`)
+  """
+  seatNumber_expr: Int_Expr
+  """
+  ✨ `_update` server value variant of `seatNumber` (✨ Generated from Field `BusTicket`.`seatNumber` of type `Int!`)
+  """
+  seatNumber_update: [Int_Update!]
+}
+"""
+✨ Generated filter input type for table 'BusTicket'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusTicket_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [BusTicket_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: BusTicket_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [BusTicket_Filter!]
+  """
+  ✨ Generated from Field `BusTicket`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`busScheduleId` of type `UUID!`
+  """
+  busScheduleId: UUID_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`userId` of type `UUID!`
+  """
+  userId: UUID_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`busSchedule` of type `BusSchedule!`
+  """
+  busSchedule: BusSchedule_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`user` of type `User!`
+  """
+  user: User_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: String_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`passengerName` of type `String`
+  """
+  passengerName: String_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid` of type `Float!`
+  """
+  pricePaid: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber` of type `Int!`
+  """
+  seatNumber: Int_Filter
+}
+"""
+✨ Generated first-row input type for table 'BusTicket'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input BusTicket_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [BusTicket_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: BusTicket_Filter
+}
+"""
+✨ Generated having input type for table 'BusTicket'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input BusTicket_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [BusTicket_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: BusTicket_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [BusTicket_Having!]
+  """
+  ✨ Generated from Field `BusTicket`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`bookingStatus_count` of type `Int!`
+  """
+  bookingStatus_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`busScheduleId_count` of type `Int!`
+  """
+  busScheduleId_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`passengerName_count` of type `Int!`
+  """
+  passengerName_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_count` of type `Int!`
+  """
+  pricePaid_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_count` of type `Int!`
+  """
+  seatNumber_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`userId_count` of type `Int!`
+  """
+  userId_count: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_sum` of type `Float`
+  """
+  pricePaid_sum: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_sum` of type `Int`
+  """
+  seatNumber_sum: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_avg` of type `Float`
+  """
+  pricePaid_avg: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_avg` of type `Float`
+  """
+  seatNumber_avg: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_min` of type `Float`
+  """
+  pricePaid_min: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_min` of type `Int`
+  """
+  seatNumber_min: Int_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_max` of type `Float`
+  """
+  pricePaid_max: Float_Filter
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_max` of type `Int`
+  """
+  seatNumber_max: Int_Filter
+}
+"""
+✨ Generated key input type for table 'BusTicket'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input BusTicket_Key {
+  """
+  ✨ Generated from Field `BusTicket`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `BusTicket`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'BusTicket'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input BusTicket_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: BusTicket_Filter
+}
+"""
+✨ Generated order input type for table 'BusTicket'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input BusTicket_Order {
+  """
+  ✨ Generated from Field `BusTicket`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`busScheduleId` of type `UUID!`
+  """
+  busScheduleId: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`userId` of type `UUID!`
+  """
+  userId: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`busSchedule` of type `BusSchedule!`
+  """
+  busSchedule: BusSchedule_Order
+  """
+  ✨ Generated from Field `BusTicket`.`user` of type `User!`
+  """
+  user: User_Order
+  """
+  ✨ Generated from Field `BusTicket`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`passengerName` of type `String`
+  """
+  passengerName: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid` of type `Float!`
+  """
+  pricePaid: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber` of type `Int!`
+  """
+  seatNumber: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`bookingStatus_count` of type `Int!`
+  """
+  bookingStatus_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`busScheduleId_count` of type `Int!`
+  """
+  busScheduleId_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`passengerName_count` of type `Int!`
+  """
+  passengerName_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_count` of type `Int!`
+  """
+  pricePaid_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_count` of type `Int!`
+  """
+  seatNumber_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`userId_count` of type `Int!`
+  """
+  userId_count: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_sum` of type `Float`
+  """
+  pricePaid_sum: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_sum` of type `Int`
+  """
+  seatNumber_sum: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_avg` of type `Float`
+  """
+  pricePaid_avg: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_avg` of type `Float`
+  """
+  seatNumber_avg: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_min` of type `Float`
+  """
+  pricePaid_min: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_min` of type `Int`
+  """
+  seatNumber_min: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`pricePaid_max` of type `Float`
+  """
+  pricePaid_max: OrderDirection
+  """
+  ✨ Generated from Field `BusTicket`.`seatNumber_max` of type `Int`
+  """
+  seatNumber_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Room'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Room_Data {
+  """
+  ✨ Generated from Field `Room`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Room`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Room`.`amenities` of type `[String]`
+  """
+  amenities: [String!]
+  """
+  ✨ `_update` server value variant of `amenities` (✨ Generated from Field `Room`.`amenities` of type `[String]`)
+  """
+  amenities_update: [String_ListUpdate!]
+  """
+  ✨ Generated from Field `Room`.`capacity` of type `Int!`
+  """
+  capacity: Int
+  """
+  ✨ `_expr` server value variant of `capacity` (✨ Generated from Field `Room`.`capacity` of type `Int!`)
+  """
+  capacity_expr: Int_Expr
+  """
+  ✨ `_update` server value variant of `capacity` (✨ Generated from Field `Room`.`capacity` of type `Int!`)
+  """
+  capacity_update: [Int_Update!]
+  """
+  ✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Room`.`description` of type `String!`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `Room`.`description` of type `String!`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `Room`.`imageUrl` of type `String`
+  """
+  imageUrl: String
+  """
+  ✨ `_expr` server value variant of `imageUrl` (✨ Generated from Field `Room`.`imageUrl` of type `String`)
+  """
+  imageUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Room`.`locationAddress` of type `String!`
+  """
+  locationAddress: String
+  """
+  ✨ `_expr` server value variant of `locationAddress` (✨ Generated from Field `Room`.`locationAddress` of type `String!`)
+  """
+  locationAddress_expr: String_Expr
+  """
+  ✨ Generated from Field `Room`.`name` of type `String!`
+  """
+  name: String
+  """
+  ✨ `_expr` server value variant of `name` (✨ Generated from Field `Room`.`name` of type `String!`)
+  """
+  name_expr: String_Expr
+  """
+  ✨ Generated from Field `Room`.`pricePerNight` of type `Float!`
+  """
+  pricePerNight: Float
+  """
+  ✨ `_expr` server value variant of `pricePerNight` (✨ Generated from Field `Room`.`pricePerNight` of type `Float!`)
+  """
+  pricePerNight_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `pricePerNight` (✨ Generated from Field `Room`.`pricePerNight` of type `Float!`)
+  """
+  pricePerNight_update: [Float_Update!]
+}
+"""
+✨ Generated filter input type for table 'Room'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Room_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Room_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Room_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Room_Filter!]
+  """
+  ✨ Generated from Field `Room`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Room`.`amenities` of type `[String]`
+  """
+  amenities: String_ListFilter
+  """
+  ✨ Generated from Field `Room`.`capacity` of type `Int!`
+  """
+  capacity: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Room`.`description` of type `String!`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `Room`.`imageUrl` of type `String`
+  """
+  imageUrl: String_Filter
+  """
+  ✨ Generated from Field `Room`.`locationAddress` of type `String!`
+  """
+  locationAddress: String_Filter
+  """
+  ✨ Generated from Field `Room`.`name` of type `String!`
+  """
+  name: String_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight` of type `Float!`
+  """
+  pricePerNight: Float_Filter
+  """
+  ✨ Generated from Field `Room`.`roomBookings_on_room` of type `[RoomBooking!]!`
+  """
+  roomBookings_on_room: RoomBooking_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Room'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Room_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Room_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Room_Filter
+}
+"""
+✨ Generated having input type for table 'Room'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Room_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Room_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Room_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Room_Having!]
+  """
+  ✨ Generated from Field `Room`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`capacity_count` of type `Int!`
+  """
+  capacity_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`imageUrl_count` of type `Int!`
+  """
+  imageUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`locationAddress_count` of type `Int!`
+  """
+  locationAddress_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`name_count` of type `Int!`
+  """
+  name_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_count` of type `Int!`
+  """
+  pricePerNight_count: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`capacity_sum` of type `Int`
+  """
+  capacity_sum: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_sum` of type `Float`
+  """
+  pricePerNight_sum: Float_Filter
+  """
+  ✨ Generated from Field `Room`.`capacity_avg` of type `Float`
+  """
+  capacity_avg: Float_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_avg` of type `Float`
+  """
+  pricePerNight_avg: Float_Filter
+  """
+  ✨ Generated from Field `Room`.`capacity_min` of type `Int`
+  """
+  capacity_min: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_min` of type `Float`
+  """
+  pricePerNight_min: Float_Filter
+  """
+  ✨ Generated from Field `Room`.`capacity_max` of type `Int`
+  """
+  capacity_max: Int_Filter
+  """
+  ✨ Generated from Field `Room`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_max` of type `Float`
+  """
+  pricePerNight_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'Room'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Room_Key {
+  """
+  ✨ Generated from Field `Room`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Room`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Room'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Room_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Room_Filter
+}
+"""
+✨ Generated order input type for table 'Room'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Room_Order {
+  """
+  ✨ Generated from Field `Room`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity` of type `Int!`
+  """
+  capacity: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`description` of type `String!`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`imageUrl` of type `String`
+  """
+  imageUrl: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`locationAddress` of type `String!`
+  """
+  locationAddress: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`name` of type `String!`
+  """
+  name: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight` of type `Float!`
+  """
+  pricePerNight: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity_count` of type `Int!`
+  """
+  capacity_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`imageUrl_count` of type `Int!`
+  """
+  imageUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`locationAddress_count` of type `Int!`
+  """
+  locationAddress_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`name_count` of type `Int!`
+  """
+  name_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_count` of type `Int!`
+  """
+  pricePerNight_count: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity_sum` of type `Int`
+  """
+  capacity_sum: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_sum` of type `Float`
+  """
+  pricePerNight_sum: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity_avg` of type `Float`
+  """
+  capacity_avg: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_avg` of type `Float`
+  """
+  pricePerNight_avg: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity_min` of type `Int`
+  """
+  capacity_min: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_min` of type `Float`
+  """
+  pricePerNight_min: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`capacity_max` of type `Int`
+  """
+  capacity_max: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `Room`.`pricePerNight_max` of type `Float`
+  """
+  pricePerNight_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'RoomBooking'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input RoomBooking_Data {
+  """
+  ✨ Generated from Field `RoomBooking`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `RoomBooking`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `RoomBooking`.`roomId` of type `UUID!`
+  """
+  roomId: UUID
+  """
+  ✨ `_expr` server value variant of `roomId` (✨ Generated from Field `RoomBooking`.`roomId` of type `UUID!`)
+  """
+  roomId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `RoomBooking`.`userId` of type `UUID!`
+  """
+  userId: UUID
+  """
+  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `RoomBooking`.`userId` of type `UUID!`)
+  """
+  userId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `RoomBooking`.`room` of type `Room!`
+  """
+  room: Room_Key
+  """
+  ✨ Generated from Field `RoomBooking`.`user` of type `User!`
+  """
+  user: User_Key
+  """
+  ✨ Generated from Field `RoomBooking`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: String
+  """
+  ✨ `_expr` server value variant of `bookingStatus` (✨ Generated from Field `RoomBooking`.`bookingStatus` of type `String!`)
+  """
+  bookingStatus_expr: String_Expr
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`
+  """
+  checkInDate: Date
+  """
+  ✨ `_date` server value variant of `checkInDate` (✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`)
+  """
+  checkInDate_date: Date_Relative
+  """
+  ✨ `_expr` server value variant of `checkInDate` (✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`)
+  """
+  checkInDate_expr: Date_Expr
+  """
+  ✨ `_update` server value variant of `checkInDate` (✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`)
+  """
+  checkInDate_update: [Date_Update!]
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`
+  """
+  checkOutDate: Date
+  """
+  ✨ `_date` server value variant of `checkOutDate` (✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`)
+  """
+  checkOutDate_date: Date_Relative
+  """
+  ✨ `_expr` server value variant of `checkOutDate` (✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`)
+  """
+  checkOutDate_expr: Date_Expr
+  """
+  ✨ `_update` server value variant of `checkOutDate` (✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`)
+  """
+  checkOutDate_update: [Date_Update!]
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests` of type `Int`
+  """
+  numberOfGuests: Int
+  """
+  ✨ `_expr` server value variant of `numberOfGuests` (✨ Generated from Field `RoomBooking`.`numberOfGuests` of type `Int`)
+  """
+  numberOfGuests_expr: Int_Expr
+  """
+  ✨ `_update` server value variant of `numberOfGuests` (✨ Generated from Field `RoomBooking`.`numberOfGuests` of type `Int`)
+  """
+  numberOfGuests_update: [Int_Update!]
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice` of type `Float!`
+  """
+  totalPrice: Float
+  """
+  ✨ `_expr` server value variant of `totalPrice` (✨ Generated from Field `RoomBooking`.`totalPrice` of type `Float!`)
+  """
+  totalPrice_expr: Float_Expr
+  """
+  ✨ `_update` server value variant of `totalPrice` (✨ Generated from Field `RoomBooking`.`totalPrice` of type `Float!`)
+  """
+  totalPrice_update: [Float_Update!]
+}
+"""
+✨ Generated filter input type for table 'RoomBooking'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input RoomBooking_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [RoomBooking_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: RoomBooking_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [RoomBooking_Filter!]
+  """
+  ✨ Generated from Field `RoomBooking`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`roomId` of type `UUID!`
+  """
+  roomId: UUID_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`userId` of type `UUID!`
+  """
+  userId: UUID_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`room` of type `Room!`
+  """
+  room: Room_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`user` of type `User!`
+  """
+  user: User_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: String_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`
+  """
+  checkInDate: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`
+  """
+  checkOutDate: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests` of type `Int`
+  """
+  numberOfGuests: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice` of type `Float!`
+  """
+  totalPrice: Float_Filter
+}
+"""
+✨ Generated first-row input type for table 'RoomBooking'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input RoomBooking_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [RoomBooking_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: RoomBooking_Filter
+}
+"""
+✨ Generated having input type for table 'RoomBooking'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input RoomBooking_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [RoomBooking_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: RoomBooking_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [RoomBooking_Having!]
+  """
+  ✨ Generated from Field `RoomBooking`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`bookingStatus_count` of type `Int!`
+  """
+  bookingStatus_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_count` of type `Int!`
+  """
+  checkInDate_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_count` of type `Int!`
+  """
+  checkOutDate_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_count` of type `Int!`
+  """
+  numberOfGuests_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`roomId_count` of type `Int!`
+  """
+  roomId_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_count` of type `Int!`
+  """
+  totalPrice_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`userId_count` of type `Int!`
+  """
+  userId_count: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_sum` of type `Int`
+  """
+  numberOfGuests_sum: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_sum` of type `Float`
+  """
+  totalPrice_sum: Float_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_avg` of type `Float`
+  """
+  numberOfGuests_avg: Float_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_avg` of type `Float`
+  """
+  totalPrice_avg: Float_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_min` of type `Date`
+  """
+  checkInDate_min: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_min` of type `Date`
+  """
+  checkOutDate_min: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_min` of type `Int`
+  """
+  numberOfGuests_min: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_min` of type `Float`
+  """
+  totalPrice_min: Float_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_max` of type `Date`
+  """
+  checkInDate_max: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_max` of type `Date`
+  """
+  checkOutDate_max: Date_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_max` of type `Int`
+  """
+  numberOfGuests_max: Int_Filter
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_max` of type `Float`
+  """
+  totalPrice_max: Float_Filter
+}
+"""
+✨ Generated key input type for table 'RoomBooking'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input RoomBooking_Key {
+  """
+  ✨ Generated from Field `RoomBooking`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `RoomBooking`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'RoomBooking'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input RoomBooking_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: RoomBooking_Filter
+}
+"""
+✨ Generated order input type for table 'RoomBooking'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input RoomBooking_Order {
+  """
+  ✨ Generated from Field `RoomBooking`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`roomId` of type `UUID!`
+  """
+  roomId: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`userId` of type `UUID!`
+  """
+  userId: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`room` of type `Room!`
+  """
+  room: Room_Order
+  """
+  ✨ Generated from Field `RoomBooking`.`user` of type `User!`
+  """
+  user: User_Order
+  """
+  ✨ Generated from Field `RoomBooking`.`bookingStatus` of type `String!`
+  """
+  bookingStatus: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate` of type `Date!`
+  """
+  checkInDate: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate` of type `Date!`
+  """
+  checkOutDate: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests` of type `Int`
+  """
+  numberOfGuests: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice` of type `Float!`
+  """
+  totalPrice: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`bookingStatus_count` of type `Int!`
+  """
+  bookingStatus_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_count` of type `Int!`
+  """
+  checkInDate_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_count` of type `Int!`
+  """
+  checkOutDate_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_count` of type `Int!`
+  """
+  numberOfGuests_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`roomId_count` of type `Int!`
+  """
+  roomId_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_count` of type `Int!`
+  """
+  totalPrice_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`userId_count` of type `Int!`
+  """
+  userId_count: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_sum` of type `Int`
+  """
+  numberOfGuests_sum: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_sum` of type `Float`
+  """
+  totalPrice_sum: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_avg` of type `Float`
+  """
+  numberOfGuests_avg: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_avg` of type `Float`
+  """
+  totalPrice_avg: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_min` of type `Date`
+  """
+  checkInDate_min: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_min` of type `Date`
+  """
+  checkOutDate_min: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_min` of type `Int`
+  """
+  numberOfGuests_min: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_min` of type `Float`
+  """
+  totalPrice_min: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkInDate_max` of type `Date`
+  """
+  checkInDate_max: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`checkOutDate_max` of type `Date`
+  """
+  checkOutDate_max: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`numberOfGuests_max` of type `Int`
+  """
+  numberOfGuests_max: OrderDirection
+  """
+  ✨ Generated from Field `RoomBooking`.`totalPrice_max` of type `Float`
+  """
+  totalPrice_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input User_Data {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String!`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`firstName` of type `String`
+  """
+  firstName: String
+  """
+  ✨ `_expr` server value variant of `firstName` (✨ Generated from Field `User`.`firstName` of type `String`)
+  """
+  firstName_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`lastName` of type `String`
+  """
+  lastName: String
+  """
+  ✨ `_expr` server value variant of `lastName` (✨ Generated from Field `User`.`lastName` of type `String`)
+  """
+  lastName_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: String
+  """
+  ✨ `_expr` server value variant of `passwordHash` (✨ Generated from Field `User`.`passwordHash` of type `String!`)
+  """
+  passwordHash_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: String
+  """
+  ✨ `_expr` server value variant of `phoneNumber` (✨ Generated from Field `User`.`phoneNumber` of type `String`)
+  """
+  phoneNumber_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`username` of type `String!`
+  """
+  username: String
+  """
+  ✨ `_expr` server value variant of `username` (✨ Generated from Field `User`.`username` of type `String!`)
+  """
+  username_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [User_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: User_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [User_Filter!]
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`firstName` of type `String`
+  """
+  firstName: String_Filter
+  """
+  ✨ Generated from Field `User`.`lastName` of type `String`
+  """
+  lastName: String_Filter
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: String_Filter
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: String_Filter
+  """
+  ✨ Generated from Field `User`.`username` of type `String!`
+  """
+  username: String_Filter
+  """
+  ✨ Generated from Field `User`.`busTickets_on_user` of type `[BusTicket!]!`
+  """
+  busTickets_on_user: BusTicket_ListFilter
+  """
+  ✨ Generated from Field `User`.`roomBookings_on_user` of type `[RoomBooking!]!`
+  """
+  roomBookings_on_user: RoomBooking_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input User_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [User_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: User_Filter
+}
+"""
+✨ Generated having input type for table 'User'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [User_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: User_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [User_Having!]
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`firstName_count` of type `Int!`
+  """
+  firstName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`lastName_count` of type `Int!`
+  """
+  lastName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`passwordHash_count` of type `Int!`
+  """
+  passwordHash_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`phoneNumber_count` of type `Int!`
+  """
+  phoneNumber_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`username_count` of type `Int!`
+  """
+  username_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input User_Key {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input User_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: User_Filter
+}
+"""
+✨ Generated order input type for table 'User'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input User_Order {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`firstName` of type `String`
+  """
+  firstName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`lastName` of type `String`
+  """
+  lastName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`passwordHash` of type `String!`
+  """
+  passwordHash: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: OrderDirection
+  """
+  ✨ Generated from Field `User`.`username` of type `String!`
+  """
+  username: OrderDirection
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`firstName_count` of type `Int!`
+  """
+  firstName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`lastName_count` of type `Int!`
+  """
+  lastName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`passwordHash_count` of type `Int!`
+  """
+  passwordHash_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phoneNumber_count` of type `Int!`
+  """
+  phoneNumber_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`username_count` of type `Int!`
+  """
+  username_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}

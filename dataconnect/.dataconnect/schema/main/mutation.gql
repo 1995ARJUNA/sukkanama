@@ -1,0 +1,674 @@
+extend type Mutation {
+  """
+  ✨ Insert a single `BusRoute` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busRoute_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: BusRoute_Data!
+  ): BusRoute_KeyOutput! @fdc_generated(from: "BusRoute", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `BusSchedule` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busSchedule_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: BusSchedule_Data!
+  ): BusSchedule_KeyOutput! @fdc_generated(from: "BusSchedule", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `BusTicket` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busTicket_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: BusTicket_Data!
+  ): BusTicket_KeyOutput! @fdc_generated(from: "BusTicket", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `Room` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  room_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: Room_Data!
+  ): Room_KeyOutput! @fdc_generated(from: "Room", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `RoomBooking` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  roomBooking_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: RoomBooking_Data!
+  ): RoomBooking_KeyOutput! @fdc_generated(from: "RoomBooking", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `User` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert `BusRoute` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busRoute_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [BusRoute_Data!]!
+  ): [BusRoute_KeyOutput!]! @fdc_generated(from: "BusRoute", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `BusSchedule` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busSchedule_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [BusSchedule_Data!]!
+  ): [BusSchedule_KeyOutput!]! @fdc_generated(from: "BusSchedule", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `BusTicket` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  busTicket_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [BusTicket_Data!]!
+  ): [BusTicket_KeyOutput!]! @fdc_generated(from: "BusTicket", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `Room` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  room_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [Room_Data!]!
+  ): [Room_KeyOutput!]! @fdc_generated(from: "Room", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `RoomBooking` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  roomBooking_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [RoomBooking_Data!]!
+  ): [RoomBooking_KeyOutput!]! @fdc_generated(from: "RoomBooking", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `User` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert or update a single `BusRoute` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusRoute`.
+  """
+  busRoute_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: BusRoute_Data!
+  ): BusRoute_KeyOutput! @fdc_generated(from: "BusRoute", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `BusSchedule` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusSchedule`.
+  """
+  busSchedule_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: BusSchedule_Data!
+  ): BusSchedule_KeyOutput! @fdc_generated(from: "BusSchedule", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `BusTicket` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusTicket`.
+  """
+  busTicket_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: BusTicket_Data!
+  ): BusTicket_KeyOutput! @fdc_generated(from: "BusTicket", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `Room` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Room`.
+  """
+  room_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: Room_Data!
+  ): Room_KeyOutput! @fdc_generated(from: "Room", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `RoomBooking` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `RoomBooking`.
+  """
+  roomBooking_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: RoomBooking_Data!
+  ): RoomBooking_KeyOutput! @fdc_generated(from: "RoomBooking", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `User` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update `BusRoute` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusRoute`.
+  """
+  busRoute_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [BusRoute_Data!]!
+  ): [BusRoute_KeyOutput!]! @fdc_generated(from: "BusRoute", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `BusSchedule` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusSchedule`.
+  """
+  busSchedule_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [BusSchedule_Data!]!
+  ): [BusSchedule_KeyOutput!]! @fdc_generated(from: "BusSchedule", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `BusTicket` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `BusTicket`.
+  """
+  busTicket_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [BusTicket_Data!]!
+  ): [BusTicket_KeyOutput!]! @fdc_generated(from: "BusTicket", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `Room` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Room`.
+  """
+  room_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [Room_Data!]!
+  ): [Room_KeyOutput!]! @fdc_generated(from: "Room", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `RoomBooking` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `RoomBooking`.
+  """
+  roomBooking_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [RoomBooking_Data!]!
+  ): [RoomBooking_KeyOutput!]! @fdc_generated(from: "RoomBooking", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `User` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Update a single `BusRoute` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `BusRoute` or `null` if not found.
+  """
+  busRoute_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusRoute_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusRoute_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: BusRoute_Data!
+  ): BusRoute_KeyOutput @fdc_generated(from: "BusRoute", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `BusSchedule` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `BusSchedule` or `null` if not found.
+  """
+  busSchedule_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusSchedule_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusSchedule_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: BusSchedule_Data!
+  ): BusSchedule_KeyOutput @fdc_generated(from: "BusSchedule", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `BusTicket` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `BusTicket` or `null` if not found.
+  """
+  busTicket_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusTicket_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusTicket_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: BusTicket_Data!
+  ): BusTicket_KeyOutput @fdc_generated(from: "BusTicket", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `Room` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `Room` or `null` if not found.
+  """
+  room_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Room_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Room_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: Room_Data!
+  ): Room_KeyOutput @fdc_generated(from: "Room", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `RoomBooking` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `RoomBooking` or `null` if not found.
+  """
+  roomBooking_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: RoomBooking_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: RoomBooking_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: RoomBooking_Data!
+  ): RoomBooking_KeyOutput @fdc_generated(from: "RoomBooking", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `User` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `User` or `null` if not found.
+  """
+  user_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: User_Data!
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update `BusRoute` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  busRoute_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: BusRoute_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: BusRoute_Data!
+  ): Int! @fdc_generated(from: "BusRoute", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `BusSchedule` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  busSchedule_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: BusSchedule_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: BusSchedule_Data!
+  ): Int! @fdc_generated(from: "BusSchedule", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `BusTicket` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  busTicket_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: BusTicket_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: BusTicket_Data!
+  ): Int! @fdc_generated(from: "BusTicket", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `Room` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  room_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: Room_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: Room_Data!
+  ): Int! @fdc_generated(from: "Room", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `RoomBooking` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  roomBooking_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: RoomBooking_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: RoomBooking_Data!
+  ): Int! @fdc_generated(from: "RoomBooking", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `User` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  user_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: User_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: User_Data!
+  ): Int! @fdc_generated(from: "User", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Delete a single `BusRoute` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  busRoute_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusRoute_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusRoute_FirstRow
+  ): BusRoute_KeyOutput @fdc_generated(from: "BusRoute", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `BusSchedule` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  busSchedule_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusSchedule_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusSchedule_FirstRow
+  ): BusSchedule_KeyOutput @fdc_generated(from: "BusSchedule", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `BusTicket` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  busTicket_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: BusTicket_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: BusTicket_FirstRow
+  ): BusTicket_KeyOutput @fdc_generated(from: "BusTicket", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `Room` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  room_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Room_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Room_FirstRow
+  ): Room_KeyOutput @fdc_generated(from: "Room", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `RoomBooking` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  roomBooking_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: RoomBooking_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: RoomBooking_FirstRow
+  ): RoomBooking_KeyOutput @fdc_generated(from: "RoomBooking", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `User` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  user_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete `BusRoute` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  busRoute_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: BusRoute_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "BusRoute", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `BusSchedule` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  busSchedule_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: BusSchedule_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "BusSchedule", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `BusTicket` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  busTicket_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: BusTicket_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "BusTicket", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `Room` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  room_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: Room_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "Room", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `RoomBooking` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  roomBooking_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: RoomBooking_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "RoomBooking", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `User` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  user_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: User_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "User", purpose: DELETE_MULTIPLE)
+}

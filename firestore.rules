@@ -1,0 +1,126 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Checks if the requesting user has an 'admin' role in their user document.
+    // Assumes 'users' collection documents have a 'roles' array field.
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles is map &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles.admin == true;
+    }
+
+    // Checks if the requesting user has a 'customer' role in their user document.
+    function isCustomer() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles is map &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roles.customer == true;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. USERS Collection
+    // Stores authentication details, ROLES, and user profiles.
+    match /users/{userId} {
+      // Admins can read any profile. Users can read their own.
+      allow read, list: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      
+      // Admins can update anything.
+      // Users can update their own doc, BUT cannot change the 'roles' field (prevent privilege escalation).
+      allow update: if isAdmin() || (isAuthenticated() && request.auth.uid == userId && (!request.resource.data.keys().hasAny(['roles']) || request.resource.data.roles == resource.data.roles));
+      
+      // Allow creation for any authenticated user for their own document. Admins can create any.
+      allow create: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      
+      // Only admins can delete profiles.
+      allow delete: if isAdmin();
+
+      // Profiles subcollection rules
+      match /profiles/{profileId} {
+        allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      }
+
+      // Staff subcollection rules
+      match /staff/{staffId} {
+        // The owner of the profile (e.g., a room owner) can manage their staff.
+        allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      }
+    }
+
+    // 2. NOTIFICATIONS Collection
+    match /notifications/{notificationId} {
+      // Users can read/update their own notifications
+      allow read, update: if isAuthenticated() && request.auth.uid == resource.data.userId;
+
+      // Admins can read/write all notifications
+      allow read, write: if isAdmin();
+    }
+
+    // Rule for the 'profiles' collection group
+    // Allow read if Admin or Customer (for collection group queries)
+    match /{path=**}/profiles/{profileId} {
+      allow read: if isAdmin() || isCustomer();
+    }
+
+    // 3. ESTABLISHMENTS Collection
+    match /establishments/{estId} {
+      allow read: if true;
+      allow create: if isAdmin() || (isAuthenticated() && request.resource.data.ownerUid == request.auth.uid);
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // 4. ROOMS Collection
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() || (isAuthenticated() && 
+        get(/databases/$(database)/documents/establishments/$(request.resource.data.establishmentId)).data.ownerUid == request.auth.uid
+      );
+    }
+
+    // 5. BOOKINGS Collection
+    match /bookings/{bookingId} {
+      // Read: Admin, Owner of property, or User who booked.
+      allow read, list: if isAdmin() || (isAuthenticated() && 
+        (resource.data.ownerUid == request.auth.uid || resource.data.userId == request.auth.uid)
+      );
+
+      // Create: Authenticated users (usually customers) or Owners (manual booking).
+      // Ensure ownerUid matches the property owner (passed in data).
+      allow create: if isAdmin() || (isAuthenticated() && request.resource.data.ownerUid == request.auth.uid);
+
+      // Update/Delete: Admin or Owner.
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.ownerUid == request.auth.uid);
+
+      // Audits Subcollection
+      match /audits/{auditId} {
+        allow read: if isAdmin() || (isAuthenticated() && (
+          get(/databases/$(database)/documents/bookings/$(bookingId)).data.ownerUid == request.auth.uid
+          || get(/databases/$(database)/documents/bookings/$(bookingId)).data.userId == request.auth.uid
+        ));
+        // Only allow creation, no updates/deletes for audit logs
+        allow create: if isAdmin() || isAuthenticated(); 
+        allow update, delete: if false;
+      }
+    }
+
+    // 6. ROOM_LOCKS Collection Group (New Rule)
+    // Needed for availability checks in search (Sukkanama app)
+    match /{path=**}/room_locks/{lockId} {
+      allow read: if true;
+    }
+    
+    // 7. BANNERS Collection
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

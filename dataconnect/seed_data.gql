@@ -1,0 +1,120 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This operation is used to seed the database with example data and is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      passwordHash: "passwordhash1",
+      createdAt: "2024-04-02T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      passwordHash: "passwordhash2",
+      createdAt: "2024-04-02T13:00:00Z"
+    }
+  ])
+  room_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      name: "Demo Room 1",
+      description: "Example room 1",
+      locationAddress: "123 Main St",
+      pricePerNight: 99.99,
+      capacity: 2,
+      createdAt: "2024-04-02T14:00:00Z"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      name: "Demo Room 2",
+      description: "Example room 2",
+      locationAddress: "456 Elm St",
+      pricePerNight: 149.99,
+      capacity: 4,
+      createdAt: "2024-04-02T15:00:00Z"
+    }
+  ])
+  roomBooking_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      roomId: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      checkInDate: "2024-04-05",
+      checkOutDate: "2024-04-07",
+      totalPrice: 199.98,
+      bookingStatus: "confirmed",
+      createdAt: "2024-04-02T16:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      roomId: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      checkInDate: "2024-04-06",
+      checkOutDate: "2024-04-08",
+      totalPrice: 299.98,
+      bookingStatus: "pending",
+      createdAt: "2024-04-02T17:00:00Z"
+    }
+  ])
+  busRoute_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      origin: "New York",
+      destination: "Boston",
+      estimatedDuration: "4 hours",
+      createdAt: "2024-04-02T18:00:00Z"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      origin: "Los Angeles",
+      destination: "San Francisco",
+      estimatedDuration: "6 hours",
+      createdAt: "2024-04-02T19:00:00Z"
+    }
+  ])
+  busSchedule_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      busRouteId: "850e8400-e29b-41d4-a716-446655440000",
+      departureTime: "2024-04-03T08:00:00Z",
+      arrivalTime: "2024-04-03T12:00:00Z",
+      totalSeats: 50,
+      availableSeats: 50,
+      price: 29.99,
+      travelDate: "2024-04-03",
+      createdAt: "2024-04-02T20:00:00Z"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440001",
+      busRouteId: "850e8400-e29b-41d4-a716-446655440001",
+      departureTime: "2024-04-03T09:00:00Z",
+      arrivalTime: "2024-04-03T15:00:00Z",
+      totalSeats: 40,
+      availableSeats: 40,
+      price: 49.99,
+      travelDate: "2024-04-03",
+      createdAt: "2024-04-02T21:00:00Z"
+    }
+  ])
+  busTicket_insertMany(data: [
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440000",
+      busScheduleId: "950e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      seatNumber: 1,
+      pricePaid: 29.99,
+      bookingStatus: "confirmed",
+      createdAt: "2024-04-02T22:00:00Z"
+    },
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440001",
+      busScheduleId: "950e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      seatNumber: 2,
+      pricePaid: 49.99,
+      bookingStatus: "confirmed",
+      createdAt: "2024-04-02T23:00:00Z"
+    }
+  ])
+}

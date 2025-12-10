@@ -1,0 +1,56 @@
+extend type BusRoute {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "BusRoute", purpose: IMPLICIT_KEY_FIELD)
+}
+extend type BusSchedule {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "BusSchedule", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `BusSchedule`.`busRoute`. It must match the value of `BusRoute`.`id`. See `@ref` for how to customize it.
+  """
+  busRouteId: UUID! @fdc_generated(from: "BusSchedule.busRoute", purpose: IMPLICIT_REF_FIELD)
+}
+extend type BusTicket {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "BusTicket", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `BusTicket`.`busSchedule`. It must match the value of `BusSchedule`.`id`. See `@ref` for how to customize it.
+  """
+  busScheduleId: UUID! @fdc_generated(from: "BusTicket.busSchedule", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `BusTicket`.`user`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  userId: UUID! @fdc_generated(from: "BusTicket.user", purpose: IMPLICIT_REF_FIELD)
+}
+extend type Room {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Room", purpose: IMPLICIT_KEY_FIELD)
+}
+extend type RoomBooking {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "RoomBooking", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `RoomBooking`.`room`. It must match the value of `Room`.`id`. See `@ref` for how to customize it.
+  """
+  roomId: UUID! @fdc_generated(from: "RoomBooking.room", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `RoomBooking`.`user`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  userId: UUID! @fdc_generated(from: "RoomBooking.user", purpose: IMPLICIT_REF_FIELD)
+}
+extend type User {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "User", purpose: IMPLICIT_KEY_FIELD)
+}
