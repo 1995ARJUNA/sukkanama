@@ -2,7 +2,6 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
-import 'package:sukkanama/models/establishment.dart';
 import 'package:sukkanama/core/services/establishment_service.dart';
 import 'package:sukkanama/screens/rooms/establishment_detail_screen.dart';
 import 'package:sukkanama/widgets/network_aware.dart';
@@ -23,7 +22,6 @@ import 'screens/rooms/room_type_selection_screen.dart';
 import 'screens/rooms/hourly_booking_screen.dart';
 import 'screens/rooms/search_results_screen.dart';
 
-
 import 'screens/rooms/day_search_result_screen.dart';
 import 'screens/reviews/add_review_screen.dart';
 import 'screens/bookings/booking_confirmation_screen.dart';
@@ -38,12 +36,9 @@ import 'screens/rooms/day_charge_search_screen.dart';
 import 'screens/rooms/hourly_charge_search_screen.dart';
 import 'screens/bookings/add_pay_slip_screen.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await FirebaseAppCheck.instance.activate(
     androidProvider: AndroidProvider.playIntegrity,
     appleProvider: AppleProvider.appAttest,
@@ -89,22 +84,33 @@ class MyApp extends StatelessWidget {
           '/day_search_result': (context) {
             final args =
                 ModalRoute.of(context)!.settings.arguments
-                    as Map<String, dynamic>;
+                    as Map<String, dynamic>?;
             return DaySearchResultScreen(
-              selectedLocation: args['selectedLocation'] as String,
-              checkInDate: args['checkInDate'] as DateTime,
-              numberOfDays: args['numberOfDays'] as int,
+              district: args?['district'] as String?,
+              nearestCity: args?['nearestCity'] as String?,
+              elderCount: args?['elderCount'] as int?,
+              childCount: args?['childCount'] as int?,
+              childrenAges: args?['childrenAges'] as List<int>?,
+              checkInDate: args?['checkInDate'] as DateTime?,
+              numberOfDays: args?['numberOfDays'] as int?,
+              checkoutDate: args?['checkoutDate'] as DateTime?,
             );
           },
           '/establishment_detail': (context) {
             final args =
                 ModalRoute.of(context)!.settings.arguments
-                    as Map<String, dynamic>;
+                    as Map<String, dynamic>?;
             return EstablishmentDetailScreen(
-              searchType: args['searchType'] as SearchType?,
-              establishmentId: args['establishmentId'] as String,
-              selectedDate: args['selectedDate'] as DateTime,
-              numberOfDays: args['numberOfDays'] as int?,
+              searchType: args?['searchType'] as SearchType?,
+              establishmentId: args?['establishmentId'] as String,
+              selectedDate: args?['selectedDate'] ?? DateTime.now(),
+              numberOfDays: args?['numberOfDays'],
+              checkoutDate: args?['checkoutDate'],
+              elderCount: args?['elderCount'],
+              childCount: args?['childCount'],
+              childrenAges: args?['childrenAges'],
+              district: args?['district'],
+              nearestCity: args?['nearestCity'],
             );
           },
           '/room_details': (context) {
@@ -125,7 +131,16 @@ class MyApp extends StatelessWidget {
                 ModalRoute.of(context)!.settings.arguments
                     as Map<String, dynamic>;
             return BookingConfirmationScreen(
-              bookingDetails: args['bookingDetails'] as BookingModel,
+              establishmentId: args['establishmentId'] as String,
+              roomId: args['roomId'] as String,
+              roomType: args['roomType'] as String,
+              startDate: args['startDate'] as DateTime,
+              endDate: args['endDate'] as DateTime,
+              totalAmount: args['totalAmount'] as double,
+              numberOfDays: args['numberOfDays'] as int,
+              establishmentName: args['establishmentName'] as String,
+              roomName: args['roomName'] as String,
+              selectedTime: args['selectedTime'] as String?,
             );
           },
 
@@ -146,7 +161,9 @@ class MyApp extends StatelessWidget {
             final args =
                 ModalRoute.of(context)!.settings.arguments
                     as Map<String, dynamic>;
-            return PayslipViewerScreen(payslipUrl: args['payslipUrl'] as String);
+            return PayslipViewerScreen(
+              payslipUrl: args['payslipUrl'] as String,
+            );
           },
           '/add_pay_slip': (context) {
             final args =

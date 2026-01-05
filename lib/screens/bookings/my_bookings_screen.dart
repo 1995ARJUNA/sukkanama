@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/models/booking_model.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MyBookingsScreen extends StatelessWidget {
   const MyBookingsScreen({super.key});
@@ -20,9 +20,7 @@ class MyBookingsScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Bookings'),
-      ),
+      appBar: AppBar(title: const Text('My Bookings')),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection('bookings')
@@ -40,135 +38,351 @@ class MyBookingsScreen extends StatelessWidget {
             return const Center(child: Text('You have no bookings yet.'));
           }
 
-          final bookings = snapshot.data!.docs.map((doc) => BookingModel.fromDoc(doc)).toList();
+          final bookings = snapshot.data!.docs
+              .map((doc) => BookingModel.fromDoc(doc))
+              .toList();
+
+          // Group bookings by createdAt timestamp (same booking session)
+          final groupedBookings = <DateTime, List<BookingModel>>{};
+          for (final booking in bookings) {
+            final createdAtDate = DateTime(
+              booking.createdAt.year,
+              booking.createdAt.month,
+              booking.createdAt.day,
+              booking.createdAt.hour,
+            );
+            if (!groupedBookings.containsKey(createdAtDate)) {
+              groupedBookings[createdAtDate] = [];
+            }
+            groupedBookings[createdAtDate]!.add(booking);
+          }
+
+          final createdAtDates = groupedBookings.keys.toList()
+            ..sort((a, b) => b.compareTo(a));
 
           return ListView.builder(
-            itemCount: bookings.length,
+            itemCount: createdAtDates.length,
             itemBuilder: (context, index) {
-              final booking = bookings[index];
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Booking ID: ${booking.id}',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 8),
-                      FutureBuilder<DocumentSnapshot>(
-                        future: FirebaseFirestore.instance.collection('establishments').doc(booking.establishmentId).get(),
-                        builder: (context, establishmentSnapshot) {
-                          if (establishmentSnapshot.connectionState == ConnectionState.waiting) {
-                            return const Text('Establishment: Loading...');
-                          }
-                          if (establishmentSnapshot.hasError || !establishmentSnapshot.hasData || !establishmentSnapshot.data!.exists) {
-                            return const Text('Establishment: Not Found');
-                          }
-                          final establishmentData = establishmentSnapshot.data!.data() as Map<String, dynamic>;
-                          return Text('Establishment: ${establishmentData['name'] ?? 'N/A'}');
-                        },
-                      ),
-                      Text('Room: ${booking.roomId}'),
-                      Text('Type: ${booking.roomType}'),
-                      Text('Date: ${DateFormat('EEE, MMM d, yyyy').format(booking.startDate)}'),
-                      if (booking.selectedTime != null)
-                        Text('Time: ${booking.selectedTime}'),
-                      if (booking.numberOfDays != null)
-                        Text('Days: ${booking.numberOfDays}'),
-                      Text('Total Price: \$${booking.totalAmount.toStringAsFixed(2)}'),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Status: ${booking.bookingStatus.toShortString().toUpperCase()}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: booking.bookingStatus == BookingStatus.confirmed
-                              ? Colors.green
-                              : booking.bookingStatus == BookingStatus.pending
-                                  ? Colors.orange
-                                  : Colors.blue, // For temporary_confirm
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+              final createdAtDate = createdAtDates[index];
+              final bookingsInSession = groupedBookings[createdAtDate]!;
+              final firstBooking = bookingsInSession.first;
 
-                      // Owner Contact Info
-                      if (booking.ownerContact != null && booking.ownerContact!.isNotEmpty)
-                        Row(
-                          children: [
-                            const Icon(Icons.phone, size: 18),
-                            const SizedBox(width: 8),
-                            Text('Owner: ${booking.ownerContact}'),
-                          ],
-                        ),
-                      if (booking.ownerWhatsapp != null && booking.ownerWhatsapp!.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8.0),
-                          child: ElevatedButton.icon(
-                            onPressed: () async {
-                              final whatsappUrl = "whatsapp://send?phone=${booking.ownerWhatsapp}";
-                              if (await canLaunchUrl(Uri.parse(whatsappUrl))) {
-                                await launchUrl(Uri.parse(whatsappUrl));
-                              } else {
-                                if (!ScaffoldMessenger.of(context).mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Could not launch WhatsApp')),
-                                );
-                              }
-                            },
-                            icon: const Icon(Icons.message), // Placeholder icon
-                            label: const Text('WhatsApp Owner'),
+              // Create establishment booking ID from userId, establishmentId, and createdAt
+              final establishmentBookingId =
+                  '${firstBooking.userId.substring(0, 8)}_${firstBooking.establishmentId.substring(0, 8)}_${DateFormat('yyyyMMddHH').format(createdAtDate)}';
+
+              return GestureDetector(
+                onTap: () {
+                  // Navigate to booking details
+                  Navigator.pushNamed(
+                    context,
+                    '/booking_details',
+                    arguments: {
+                      'createdAt': createdAtDate,
+                      'bookings': bookingsInSession,
+                    },
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: FutureBuilder<DocumentSnapshot>(
+                    future: FirebaseFirestore.instance
+                        .collection('establishments')
+                        .doc(firstBooking.establishmentId)
+                        .get(),
+                    builder: (context, establishmentSnapshot) {
+                      if (establishmentSnapshot.connectionState ==
+                          ConnectionState.waiting) {
+                        return const SizedBox(
+                          height: 280,
+                          child: Card(
+                            child: Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Center(child: CircularProgressIndicator()),
+                            ),
                           ),
-                        ),
-                      
-                      // Action buttons based on status
-                      if (booking.bookingStatus == BookingStatus.temporaryConfirm) ...[
-                        const SizedBox(height: 16),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.pushNamed(
-                                context,
-                                '/add_pay_slip',
-                                arguments: {'bookingId': booking.id},
-                              );
-                            },
-                            child: const Text('Add Pay Slip'),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              // TODO: Card payment functionality (placeholder)
-                              debugPrint('Card Payment for ${booking.id}');
-                            },
-                            child: const Text('Pay with Card (Coming Soon)'),
-                          ),
-                        ),
-                      ],
-                      if (booking.bookingStatus == BookingStatus.confirmed && booking.qrCodeUrl != null) ...[
-                        const SizedBox(height: 16),
-                        Center(
-                          child: Column(
-                            children: [
-                              Text('Booking QR Code:', style: Theme.of(context).textTheme.titleMedium),
-                              const SizedBox(height: 8),
-                              Image.network(
-                                booking.qrCodeUrl!,
-                                width: 150,
-                                height: 150,
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, size: 150),
+                        );
+                      }
+
+                      if (establishmentSnapshot.hasError ||
+                          !establishmentSnapshot.hasData ||
+                          !establishmentSnapshot.data!.exists) {
+                        return const SizedBox(
+                          height: 280,
+                          child: Card(
+                            child: Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Center(
+                                child: Text('Establishment Not Found'),
                               ),
-                            ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      final establishmentData =
+                          establishmentSnapshot.data!.data()
+                              as Map<String, dynamic>;
+
+                      final checkInTime =
+                          establishmentData['checkInTime'] ?? '14:00';
+                      final checkOutTime =
+                          establishmentData['checkOutTime'] ?? '12:00';
+                      final totalPrice = bookingsInSession.fold<double>(
+                        0,
+                        (total, b) => total + b.totalAmount,
+                      );
+
+                      return SizedBox(
+                        height: 300,
+                        child: Card(
+                          elevation: 8,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              gradient: LinearGradient(
+                                colors: [Colors.blue[800]!, Colors.blue[600]!],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                            ),
+                            padding: const EdgeInsets.all(20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Header: Establishment Name + QR Code
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            establishmentData['name'] ?? 'N/A',
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            'ID: $establishmentBookingId',
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              color: Colors.white70,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    // QR Code
+                                    Container(
+                                      width: 80,
+                                      height: 80,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      padding: const EdgeInsets.all(4),
+                                      child: QrImageView(
+                                        data: establishmentBookingId,
+                                        version: QrVersions.auto,
+                                        size: 72,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 16),
+
+                                // Check-in and Check-out Info
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'CHECK-IN',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white70,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          DateFormat(
+                                            'MMM d, yyyy',
+                                          ).format(firstBooking.startDate),
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          checkInTime,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'CHECK-OUT',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white70,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          DateFormat(
+                                            'MMM d, yyyy',
+                                          ).format(firstBooking.endDate),
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          checkOutTime,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 16),
+
+                                // Room count and Total Price
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'ROOMS',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white70,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          '${bookingsInSession.length}',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        const Text(
+                                          'TOTAL PRICE',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white70,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          'LKR ${totalPrice.toStringAsFixed(0)}',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const Spacer(),
+
+                                // Status indicator
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            firstBooking.bookingStatus ==
+                                                BookingStatus.confirmed
+                                            ? Colors.green
+                                            : firstBooking.bookingStatus ==
+                                                  BookingStatus.pending
+                                            ? Colors.orange
+                                            : Colors.blue,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Text(
+                                        firstBooking.bookingStatus
+                                            .toShortString()
+                                            .toUpperCase(),
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    Text(
+                                      'Tap to view details',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ],
-                    ],
+                      );
+                    },
                   ),
                 ),
               );

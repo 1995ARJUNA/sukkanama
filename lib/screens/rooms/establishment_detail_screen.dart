@@ -12,6 +12,7 @@ import 'package:sukkanama/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:sukkanama/screens/rooms/search_results_screen.dart'; // For SearchType enum
 import 'package:sukkanama/screens/rooms/room_details_screen.dart'; // Import RoomDetailsScreen
+import 'package:sukkanama/core/models/booking_model.dart'; // Import BookingModel
 
 class EstablishmentDetailScreen extends StatefulWidget {
   static const String routeName = '/establishment_detail';
@@ -20,6 +21,12 @@ class EstablishmentDetailScreen extends StatefulWidget {
   final String establishmentId;
   final DateTime selectedDate;
   final int? numberOfDays;
+  final DateTime? checkoutDate;
+  final int? elderCount;
+  final int? childCount;
+  final List<int>? childrenAges;
+  final String? district;
+  final String? nearestCity;
 
   const EstablishmentDetailScreen({
     super.key,
@@ -27,20 +34,28 @@ class EstablishmentDetailScreen extends StatefulWidget {
     required this.establishmentId,
     required this.selectedDate,
     this.numberOfDays,
+    this.checkoutDate,
+    this.elderCount,
+    this.childCount,
+    this.childrenAges,
+    this.district,
+    this.nearestCity,
   });
 
   @override
-  State<EstablishmentDetailScreen> createState() => _EstablishmentDetailScreenState();
+  State<EstablishmentDetailScreen> createState() =>
+      _EstablishmentDetailScreenState();
 }
 
-class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> with TickerProviderStateMixin {
+class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen>
+    with TickerProviderStateMixin {
   final EstablishmentService _establishmentService = EstablishmentService();
   final RoomService _roomService = RoomService();
 
   Establishment? _establishment;
   bool _isLoadingEstablishment = true;
-  String? _selectedRoomId;
-  Room? _selectedRoom;
+  Set<String> _selectedRoomIds = {};
+  Map<String, Room> _availableRooms = {};
   late TabController _tabController;
 
   @override
@@ -49,7 +64,7 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
     _fetchEstablishmentDetails();
     _tabController = TabController(length: 3, vsync: this);
   }
-  
+
   @override
   void dispose() {
     _tabController.dispose();
@@ -58,7 +73,9 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
 
   Future<void> _fetchEstablishmentDetails() async {
     try {
-      final establishment = await _establishmentService.getEstablishmentById(widget.establishmentId);
+      final establishment = await _establishmentService.getEstablishmentById(
+        widget.establishmentId,
+      );
       if (mounted) {
         setState(() {
           _establishment = establishment;
@@ -75,15 +92,62 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
     }
   }
 
+  Future<bool> _isRoomAvailable(String roomId) async {
+    try {
+      final numberOfDays = widget.numberOfDays ?? 1;
+      final List<Future<QuerySnapshot>> availabilityChecks = [];
+
+      for (int i = 0; i < numberOfDays; i++) {
+        final checkDate = DateTime(
+          widget.selectedDate.year,
+          widget.selectedDate.month,
+          widget.selectedDate.day,
+        ).add(Duration(days: i));
+
+        // Check for bookings on this date
+        final bookingQuery = FirebaseFirestore.instance
+            .collection('bookings')
+            .where('roomId', isEqualTo: roomId)
+            .where('startDate', isLessThanOrEqualTo: checkDate)
+            .where('endDate', isGreaterThanOrEqualTo: checkDate)
+            .where(
+              'bookingStatus',
+              whereIn: [
+                'pending',
+                'temporaryConfirm',
+                'confirmed',
+                'checkedIn',
+              ],
+            );
+
+        availabilityChecks.add(bookingQuery.get());
+      }
+
+      final results = await Future.wait(availabilityChecks);
+
+      // If any day has bookings, room is not available
+      for (final result in results) {
+        if (result.docs.isNotEmpty) {
+          return false;
+        }
+      }
+
+      return true;
+    } catch (e) {
+      debugPrint('Error checking room availability: $e');
+      return false;
+    }
+  }
+
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not launch $url')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Could not launch $url')));
       }
     }
   }
@@ -93,7 +157,7 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
     if (await canLaunchUrl(launchUri)) {
       await launchUrl(launchUri);
     } else {
-       if (mounted) {
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Could not launch dialer for $phoneNumber')),
         );
@@ -126,9 +190,13 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
       }
       return;
     }
-    final String googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(googleLocationAddress)}';
+    final String googleMapsUrl =
+        'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(googleLocationAddress)}';
     if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
-      await launchUrl(Uri.parse(googleMapsUrl), mode: LaunchMode.externalApplication);
+      await launchUrl(
+        Uri.parse(googleMapsUrl),
+        mode: LaunchMode.externalApplication,
+      );
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -176,13 +244,17 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(_establishment!.name, style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  _establishment!.name,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 5),
                 Row(
                   children: [
                     RatingBarIndicator(
                       rating: 4.5, // Placeholder
-                      itemBuilder: (context, index) => const Icon(Icons.star, color: Colors.amber),
+                      itemBuilder: (context, index) =>
+                          const Icon(Icons.star, color: Colors.amber),
                       itemCount: 5,
                       itemSize: 20.0,
                     ),
@@ -202,12 +274,14 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                     ),
                     IconButton(
                       icon: const Icon(Icons.chat, color: Colors.green),
-                      onPressed: () => _launchWhatsApp(_establishment!.whatsappNo),
+                      onPressed: () =>
+                          _launchWhatsApp(_establishment!.whatsappNo),
                       tooltip: 'WhatsApp',
                     ),
                     IconButton(
                       icon: const Icon(Icons.location_on, color: Colors.red),
-                      onPressed: () => _launchMap(_establishment!.googleLocationAddress),
+                      onPressed: () =>
+                          _launchMap(_establishment!.googleLocationAddress),
                       tooltip: 'Open Map',
                     ),
                   ],
@@ -237,7 +311,10 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Available Rooms:', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Available Rooms:',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 10),
           StreamBuilder<List<Room>>(
             stream: _roomService.getRoomsForEstablishment(_establishment!.id),
@@ -257,7 +334,7 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
               );
             },
           ),
-          if (_selectedRoomId != null)
+          if (_selectedRoomIds.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
               child: Center(
@@ -275,6 +352,15 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
   }
 
   void _showBookingConfirmationDialog() {
+    final selectedRooms = _selectedRoomIds
+        .map((id) => _availableRooms[id])
+        .whereType<Room>()
+        .toList();
+    final totalPrice = selectedRooms.fold<double>(
+      0,
+      (sum, room) => sum + room.price,
+    );
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -284,9 +370,14 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Room: ${_selectedRoom?.name}'),
-              Text('Price: LKR ${_selectedRoom?.price.toStringAsFixed(2)}'),
-              // Add more booking details here
+              Text('Selected Rooms: ${selectedRooms.length}'),
+              const SizedBox(height: 8),
+              ...selectedRooms.map((room) => Text('• ${room.name}')),
+              const SizedBox(height: 12),
+              Text(
+                'Total Price: LKR ${totalPrice.toStringAsFixed(2)}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ],
           ),
           actions: <Widget>[
@@ -297,10 +388,32 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
               },
             ),
             ElevatedButton(
-              child: const Text('Place Booking'),
+              child: const Text('Continue'),
               onPressed: () {
                 Navigator.of(context).pop();
-                Navigator.of(context).pushReplacementNamed('/my_bookings');
+
+                // Navigate to booking confirmation for the first selected room
+                if (selectedRooms.isNotEmpty) {
+                  final room = selectedRooms.first;
+                  Navigator.pushNamed(
+                    context,
+                    '/booking_confirmation',
+                    arguments: {
+                      'establishmentId': widget.establishmentId,
+                      'roomId': room.id,
+                      'roomType': 'Standard', // Default room type
+                      'startDate': widget.selectedDate,
+                      'endDate': widget.selectedDate.add(
+                        Duration(days: widget.numberOfDays ?? 1),
+                      ),
+                      'totalAmount': totalPrice,
+                      'numberOfDays': widget.numberOfDays ?? 1,
+                      'establishmentName': _establishment!.name,
+                      'roomName': room.name,
+                      'selectedTime': null, // For day bookings
+                    },
+                  );
+                }
               },
             ),
           ],
@@ -331,16 +444,44 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 16),
-                  _buildDetailItem(Icons.book_online, 'Booking Type', _establishment!.bookingType),
+                  _buildDetailItem(
+                    Icons.book_online,
+                    'Booking Type',
+                    _establishment!.bookingType,
+                  ),
                   if (_establishment!.bookingType == 'day') ...[
-                    _buildDetailItem(Icons.access_time, 'Check-in Time', _establishment!.dayBookingCheckinTime ?? 'Not set'),
-                    _buildDetailItem(Icons.access_time_filled, 'Check-out Time', _establishment!.dayBookingCheckoutTime ?? 'Not set'),
+                    _buildDetailItem(
+                      Icons.access_time,
+                      'Check-in Time',
+                      _establishment!.dayBookingCheckinTime ?? 'Not set',
+                    ),
+                    _buildDetailItem(
+                      Icons.access_time_filled,
+                      'Check-out Time',
+                      _establishment!.dayBookingCheckoutTime ?? 'Not set',
+                    ),
                   ] else ...[
-                    _buildDetailItem(Icons.access_time, 'Start Time', _establishment!.hourlyBookingStartTime ?? 'Not set'),
-                    _buildDetailItem(Icons.access_time_filled, 'End Time', _establishment!.hourlyBookingEndTime ?? 'Not set'),
+                    _buildDetailItem(
+                      Icons.access_time,
+                      'Start Time',
+                      _establishment!.hourlyBookingStartTime ?? 'Not set',
+                    ),
+                    _buildDetailItem(
+                      Icons.access_time_filled,
+                      'End Time',
+                      _establishment!.hourlyBookingEndTime ?? 'Not set',
+                    ),
                   ],
-                  _buildDetailItem(Icons.meeting_room, 'Book Rooms Separately', _establishment!.canBookRoomsSeparately ? 'Yes' : 'No'),
-                  _buildDetailItem(Icons.fastfood, 'Food & Beverages', _establishment!.foodAndBeveragesAvailable ? 'Yes' : 'No'),
+                  _buildDetailItem(
+                    Icons.meeting_room,
+                    'Book Rooms Separately',
+                    _establishment!.canBookRoomsSeparately ? 'Yes' : 'No',
+                  ),
+                  _buildDetailItem(
+                    Icons.fastfood,
+                    'Food & Beverages',
+                    _establishment!.foodAndBeveragesAvailable ? 'Yes' : 'No',
+                  ),
                   if (_establishment!.menuCardUrl != null)
                     ListTile(
                       leading: const Icon(Icons.menu_book),
@@ -348,8 +489,16 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                       trailing: const Icon(Icons.open_in_new),
                       onTap: () => _launchUrl(_establishment!.menuCardUrl!),
                     ),
-                  _buildDetailItem(Icons.attach_money, 'Extra Head Fee', 'LKR ${_establishment!.extraHeadFee.toStringAsFixed(2)}'),
-                  _buildDetailItem(Icons.payment, 'Booking Advance', '${_establishment!.bookingAdvancePercentage}%'),
+                  _buildDetailItem(
+                    Icons.attach_money,
+                    'Extra Head Fee',
+                    'LKR ${_establishment!.extraHeadFee.toStringAsFixed(2)}',
+                  ),
+                  _buildDetailItem(
+                    Icons.payment,
+                    'Booking Advance',
+                    '${_establishment!.bookingAdvancePercentage}%',
+                  ),
                 ],
               ),
             ),
@@ -371,8 +520,16 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 16),
-                  _buildDetailItem(Icons.policy, 'Cancellation Policy', '${_establishment!.cancellationPolicyDays} days before check-in'),
-                  _buildDetailItem(Icons.receipt, 'Refund Percentage', '${_establishment!.cancellationRefundPercentage}%'),
+                  _buildDetailItem(
+                    Icons.policy,
+                    'Cancellation Policy',
+                    '${_establishment!.cancellationPolicyDays} days before check-in',
+                  ),
+                  _buildDetailItem(
+                    Icons.receipt,
+                    'Refund Percentage',
+                    '${_establishment!.cancellationRefundPercentage}%',
+                  ),
                 ],
               ),
             ),
@@ -394,19 +551,43 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 16),
-                  _buildDetailItem(Icons.phone, 'Voice Number', _establishment!.voiceNo),
-                  _buildDetailItem(Icons.chat, 'WhatsApp Number', _establishment!.whatsappNo),
-                  _buildDetailItem(Icons.call, 'Landline No', _establishment!.landlineNo),
+                  _buildDetailItem(
+                    Icons.phone,
+                    'Voice Number',
+                    _establishment!.voiceNo,
+                  ),
+                  _buildDetailItem(
+                    Icons.chat,
+                    'WhatsApp Number',
+                    _establishment!.whatsappNo,
+                  ),
+                  _buildDetailItem(
+                    Icons.call,
+                    'Landline No',
+                    _establishment!.landlineNo,
+                  ),
                   if (_establishment!.email != null)
-                    _buildDetailItem(Icons.email, 'Email', _establishment!.email!),
+                    _buildDetailItem(
+                      Icons.email,
+                      'Email',
+                      _establishment!.email!,
+                    ),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 16),
           // Other Details
-          _buildDetailItem(Icons.rule, 'Booking Rules', _establishment!.bookingRulesText ?? 'Not specified'),
-          _buildDetailItem(Icons.widgets, 'Extra Facilities', _establishment!.extraFacilities ?? 'None'),
+          _buildDetailItem(
+            Icons.rule,
+            'Booking Rules',
+            _establishment!.bookingRulesText ?? 'Not specified',
+          ),
+          _buildDetailItem(
+            Icons.widgets,
+            'Extra Facilities',
+            _establishment!.extraFacilities ?? 'None',
+          ),
         ],
       ),
     );
@@ -420,7 +601,12 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
         children: [
           _buildSectionTitle('Customer Reviews'),
           StreamBuilder<QuerySnapshot>(
-            stream: FirebaseFirestore.instance.collection('establishments').doc(widget.establishmentId).collection('reviews').orderBy('createdAt', descending: true).snapshots(),
+            stream: FirebaseFirestore.instance
+                .collection('establishments')
+                .doc(widget.establishmentId)
+                .collection('reviews')
+                .orderBy('createdAt', descending: true)
+                .snapshots(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
@@ -434,7 +620,8 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: reviews.length,
                 itemBuilder: (context, index) {
-                  final reviewData = reviews[index].data() as Map<String, dynamic>;
+                  final reviewData =
+                      reviews[index].data() as Map<String, dynamic>;
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8),
                     child: Padding(
@@ -442,17 +629,31 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                           Row(
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(reviewData['userName'] ?? 'Anonymous', style: Theme.of(context).textTheme.titleMedium),
-                              Text(reviewData['createdAt'] != null ? DateFormat('MMM d, yyyy').format((reviewData['createdAt'] as Timestamp).toDate()) : '', style: Theme.of(context).textTheme.bodySmall),
+                              Text(
+                                reviewData['userName'] ?? 'Anonymous',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              Text(
+                                reviewData['createdAt'] != null
+                                    ? DateFormat('MMM d, yyyy').format(
+                                        (reviewData['createdAt'] as Timestamp)
+                                            .toDate(),
+                                      )
+                                    : '',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 5),
                           RatingBarIndicator(
-                            rating: (reviewData['rating'] as num?)?.toDouble() ?? 0.0,
-                            itemBuilder: (context, index) => const Icon(Icons.star, color: Colors.amber),
+                            rating:
+                                (reviewData['rating'] as num?)?.toDouble() ??
+                                0.0,
+                            itemBuilder: (context, index) =>
+                                const Icon(Icons.star, color: Colors.amber),
                             itemCount: 5,
                             itemSize: 15.0,
                           ),
@@ -470,7 +671,14 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () => Navigator.pushNamed(context, '/add_review', arguments: {'establishmentId': widget.establishmentId, 'establishmentName': _establishment!.name}),
+              onPressed: () => Navigator.pushNamed(
+                context,
+                '/add_review',
+                arguments: {
+                  'establishmentId': widget.establishmentId,
+                  'establishmentName': _establishment!.name,
+                },
+              ),
               child: const Text('Add Review'),
             ),
           ),
@@ -480,100 +688,287 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
   }
 
   Widget _buildRoomCard(Room room) {
-    final isSelected = _selectedRoomId == room.id;
-    return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(
-          context,
-          RoomDetailsScreen.routeName,
-          arguments: room,
+    return FutureBuilder<bool>(
+      future: _isRoomAvailable(room.id),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final isAvailable = snapshot.data ?? false;
+        final isSelected = _selectedRoomIds.contains(room.id);
+
+        if (!isAvailable) {
+          return Opacity(
+            opacity: 0.5,
+            child: Card(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (room.imageUrl.isNotEmpty)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8.0),
+                        child: Image.network(
+                          room.imageUrl,
+                          height: 120,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stack) => Container(
+                            height: 120,
+                            color: Colors.grey[300],
+                            child: const Center(
+                              child: Icon(Icons.broken_image, size: 40),
+                            ),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(
+                      room.name,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        _buildDetailIcon(Icons.person, '${room.elders} Elders'),
+                        const SizedBox(width: 8),
+                        _buildDetailIcon(
+                          Icons.child_care,
+                          '${room.children} Children',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        _buildDetailIcon(
+                          Icons.king_bed,
+                          '${room.singleBeds} Single',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildDetailIcon(
+                          Icons.king_bed,
+                          '${room.doubleBeds} Double',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    // Compact facilities display
+                    Wrap(
+                      spacing: 4.0,
+                      runSpacing: 2.0,
+                      children: room.facilities
+                          .where(
+                            (f) => [
+                              'wifi',
+                              'ac',
+                              'private pool',
+                            ].contains(f.toLowerCase()),
+                          )
+                          .take(3) // Limit to 3 facilities for compact view
+                          .map(
+                            (facility) => Chip(
+                              padding: EdgeInsets.zero,
+                              labelPadding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              label: Text(
+                                facility,
+                                style: const TextStyle(fontSize: 10),
+                              ),
+                              avatar: _getFacilityIcon(facility),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'LKR ${room.price.toStringAsFixed(2)}',
+                          style: TextStyle(
+                            color: Colors.red[600],
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.red[100],
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Text(
+                            'Not Available',
+                            style: TextStyle(
+                              color: Colors.red,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        return GestureDetector(
+          onTap: () {
+            Navigator.pushNamed(
+              context,
+              RoomDetailsScreen.routeName,
+              arguments: room,
+            );
+          },
+          child: Card(
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            elevation: isSelected ? 8 : 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: isSelected
+                  ? BorderSide(color: Theme.of(context).primaryColor, width: 2)
+                  : BorderSide.none,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (room.imageUrl.isNotEmpty)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8.0),
+                      child: Image.network(
+                        room.imageUrl,
+                        height: 120,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stack) => Container(
+                          height: 120,
+                          color: Colors.grey[300],
+                          child: const Center(
+                            child: Icon(Icons.broken_image, size: 40),
+                          ),
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    room.name,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      _buildDetailIcon(Icons.person, '${room.elders} Elders'),
+                      const SizedBox(width: 8),
+                      _buildDetailIcon(
+                        Icons.child_care,
+                        '${room.children} Children',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      _buildDetailIcon(
+                        Icons.king_bed,
+                        '${room.singleBeds} Single',
+                      ),
+                      const SizedBox(width: 8),
+                      _buildDetailIcon(
+                        Icons.king_bed,
+                        '${room.doubleBeds} Double',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  // Compact facilities display
+                  Wrap(
+                    spacing: 4.0,
+                    runSpacing: 2.0,
+                    children: room.facilities
+                        .where(
+                          (f) => [
+                            'wifi',
+                            'ac',
+                            'private pool',
+                          ].contains(f.toLowerCase()),
+                        )
+                        .take(3) // Limit to 3 facilities for compact view
+                        .map(
+                          (facility) => Chip(
+                            padding: EdgeInsets.zero,
+                            labelPadding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                            ),
+                            label: Text(
+                              facility,
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                            avatar: _getFacilityIcon(facility),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'LKR ${room.price.toStringAsFixed(2)}',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: Theme.of(context).primaryColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            if (_selectedRoomIds.contains(room.id)) {
+                              _selectedRoomIds.remove(room.id);
+                            } else {
+                              _selectedRoomIds.add(room.id);
+                              _availableRooms[room.id] = room;
+                            }
+                          });
+                        },
+                        child: Text(isSelected ? 'Deselect' : 'Select'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
-      child: Card(
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        elevation: isSelected ? 8 : 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: isSelected
-              ? BorderSide(color: Theme.of(context).primaryColor, width: 2)
-              : BorderSide.none,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (room.imageUrl.isNotEmpty)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8.0),
-                  child: Image.network(
-                    room.imageUrl,
-                    height: 180,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stack) => Container(
-                      height: 180,
-                      color: Colors.grey[300],
-                      child: const Center(child: Icon(Icons.broken_image, size: 50)),
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              Text(room.name, style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  _buildDetailIcon(Icons.person, '${room.elders} Elders'),
-                  const SizedBox(width: 16),
-                  _buildDetailIcon(Icons.child_care, '${room.children} Children'),
-                  const SizedBox(width: 16),
-                  _buildDetailIcon(Icons.king_bed, '${room.singleBeds} Single Beds'),
-                  const SizedBox(width: 16),
-                  _buildDetailIcon(Icons.king_bed, '${room.doubleBeds} Double Beds'),
-                ],
-              ),
-              const SizedBox(height: 12),
-              const Divider(),
-              const SizedBox(height: 12),
-              // Filtered facilities
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 4.0,
-                children: room.facilities.where((f) => ['wifi', 'ac', 'private pool'].contains(f.toLowerCase()))
-                    .map((facility) => Chip(
-                          avatar: _getFacilityIcon(facility),
-                          label: Text(facility),
-                        ))
-                    .toList(),
-              ),
-              const SizedBox(height: 12),
-              const Divider(),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'LKR ${room.price.toStringAsFixed(2)}', // Removed "/ night"
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Theme.of(context).primaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _selectedRoomId = room.id;
-                        _selectedRoom = room;
-                      });
-                    },
-                    child: const Text('Select Room'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -603,18 +998,6 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> w
         return const Icon(Icons.room_service);
     }
   }
-  
-  Widget _buildHourlyBookingWidget(BuildContext context, String? userId) {
-    // ... (rest of the method is the same)
-    return const SizedBox();
-  }
-
-  Widget _buildDayBookingWidget(BuildContext context, String? userId) {
-    // ... (rest of the method is the same)
-    return const SizedBox();
-  }
-
-
 
   Widget _buildSectionTitle(String title) {
     return Padding(

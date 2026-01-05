@@ -1,128 +1,158 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:qr_flutter/qr_flutter.dart';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-import '../../core/models/booking_model.dart'; // Import BookingModel
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../core/models/establishment.dart';
+import '../../core/models/booking_model.dart';
+import '../../core/services/booking_service.dart';
+import '../../providers/auth_provider.dart';
 
 class BookingConfirmationScreen extends StatefulWidget {
-  final BookingModel bookingDetails;
+  static const String routeName = '/booking_confirmation';
+
+  final String establishmentId;
+  final String roomId;
+  final String roomType;
+  final DateTime startDate;
+  final DateTime endDate;
+  final double totalAmount;
+  final int numberOfDays;
+  final String establishmentName;
+  final String roomName;
+  final String? selectedTime;
 
   const BookingConfirmationScreen({
     super.key,
-    required this.bookingDetails,
+    required this.establishmentId,
+    required this.roomId,
+    required this.roomType,
+    required this.startDate,
+    required this.endDate,
+    required this.totalAmount,
+    required this.numberOfDays,
+    required this.establishmentName,
+    required this.roomName,
+    this.selectedTime,
   });
 
   @override
-  State<BookingConfirmationScreen> createState() => _BookingConfirmationScreenState();
+  State<BookingConfirmationScreen> createState() =>
+      _BookingConfirmationScreenState();
 }
 
 class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
+  late final BookingService _bookingService;
   bool _rulesAgreed = false;
-  bool _isBooking = false;
+  bool _isLoading = false;
+  Establishment? _establishment;
+
+  @override
+  void initState() {
+    super.initState();
+    _bookingService = BookingService();
+    _fetchEstablishmentDetails();
+  }
+
+  Future<void> _fetchEstablishmentDetails() async {
+    try {
+      final doc = await FirebaseFirestore.instance
+          .collection('establishments')
+          .doc(widget.establishmentId)
+          .get();
+      if (doc.exists) {
+        setState(() {
+          _establishment = Establishment.fromMap(
+            doc.data() as Map<String, dynamic>,
+            doc.id,
+          );
+        });
+      }
+    } catch (e) {
+      debugPrint('Error fetching establishment: $e');
+    }
+  }
 
   Future<void> _confirmBooking() async {
     if (!_rulesAgreed) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please agree to the rules and regulations.')),
+        const SnackBar(
+          content: Text('Please agree to the rules and regulations.'),
+        ),
       );
       return;
     }
 
     setState(() {
-      _isBooking = true;
+      _isLoading = true;
     });
 
-    final User? currentUser = FirebaseAuth.instance.currentUser;
-    if (currentUser == null) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('You must be logged in to make a booking.')),
-        );
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
-      return;
-    }
-
     try {
-      // 1. Generate unique booking ID
-      final bookingRef = FirebaseFirestore.instance.collection('bookings').doc();
-      final String uniqueBookingId = bookingRef.id;
-
-      // 2. Prepare booking data for QR code
-      final qrData = {
-        'bookingId': uniqueBookingId,
-        'userId': currentUser.uid,
-        'establishmentId': widget.bookingDetails.establishmentId,
-        'roomId': widget.bookingDetails.roomId,
-        'selectedDate': widget.bookingDetails.startDate.toIso8601String(),
-        'roomType': widget.bookingDetails.roomType,
-      };
-      // Convert map to a string for QR code
-      final qrDataString = qrData.toString();
-
-      // 3. Generate QR code image
-      final qrValidationResult = QrValidator.validate(
-        data: qrDataString,
-        version: QrVersions.auto,
-        errorCorrectionLevel: QrErrorCorrectLevel.L,
+      final bookingId = await _bookingService.createBooking(
+        establishmentId: widget.establishmentId,
+        roomId: widget.roomId,
+        roomType: widget.roomType,
+        startDate: widget.startDate,
+        endDate: widget.endDate,
+        totalAmount: widget.totalAmount,
+        numberOfDays: widget.numberOfDays,
+        selectedTime: widget.selectedTime,
+        establishmentName: widget.establishmentName,
+        roomName: widget.roomName,
       );
-      
-      final qrCodePainter = QrPainter.withQr(
-        qr: qrValidationResult.qrCode!,
-        color: const Color(0xFF000000), // Reverted to 'color'
-        emptyColor: const Color(0xFFFFFFFF), // Reverted to 'emptyColor'
-        gapless: true,
-        // Increase the size to ensure good resolution
-        // The image will be scaled down by Firebase Storage anyways
-
-      );
-
-      final ui.Image image = await qrCodePainter.toImage(200.0); // Generate at a reasonable size
-      final ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      final Uint8List pngBytes = byteData!.buffer.asUint8List();
-
-      // 4. Upload QR code image to Firebase Storage
-      final storageRef = FirebaseStorage.instance.ref().child('qrcodes/$uniqueBookingId.png');
-      final uploadTask = storageRef.putData(pngBytes);
-      final TaskSnapshot taskSnapshot = await uploadTask;
-      final String qrCodeUrl = await taskSnapshot.ref.getDownloadURL();
-
-      // 5. Create final BookingModel instance
-      final finalBooking = widget.bookingDetails.copyWith(
-        id: uniqueBookingId,
-        userId: currentUser.uid,
-        qrCodeUrl: qrCodeUrl,
-        bookingStatus: BookingStatus.pending, // Ensure it's pending initially
-        rulesAgreed: true, // Rules are agreed upon confirmation
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      );
-
-      // 6. Save booking to Firestore
-      await bookingRef.set(finalBooking.toMap());
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Booking confirmed and QR code generated!')),
+          const SnackBar(content: Text('Booking confirmed successfully!')),
         );
-        Navigator.of(context).popUntil((route) => route.isFirst); // Go back to home or a success screen
+
+        // Navigate to booking details
+        Navigator.pushReplacementNamed(
+          context,
+          '/booking_details',
+          arguments: bookingId,
+        );
       }
     } catch (e) {
-      debugPrint('Error confirming booking: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Booking failed: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Booking failed: $e')));
       }
     } finally {
       if (mounted) {
         setState(() {
-          _isBooking = false;
+          _isLoading = false;
         });
+      }
+    }
+  }
+
+  Future<void> _launchCaller(String phoneNumber) async {
+    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
+    if (await canLaunchUrl(launchUri)) {
+      await launchUrl(launchUri);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not launch dialer for $phoneNumber')),
+        );
+      }
+    }
+  }
+
+  Future<void> _launchWhatsApp(String phoneNumber) async {
+    final Uri whatsappAppUri = Uri.parse('whatsapp://send?phone=$phoneNumber');
+    final Uri whatsappWebUri = Uri.parse('https://wa.me/$phoneNumber');
+    if (await canLaunchUrl(whatsappAppUri)) {
+      await launchUrl(whatsappAppUri, mode: LaunchMode.externalApplication);
+    } else if (await canLaunchUrl(whatsappWebUri)) {
+      await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not launch WhatsApp for $phoneNumber')),
+        );
       }
     }
   }
@@ -130,116 +160,249 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Confirm Booking'),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Booking Details:',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 10),
-            Card(
-              elevation: 2,
-              margin: EdgeInsets.zero,
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Establishment: ${widget.bookingDetails.establishmentId}'), // Placeholder
-                    Text('Room: ${widget.bookingDetails.roomId}'),
-                    Text('Type: ${widget.bookingDetails.roomType}'),
-                    Text('Date: ${DateFormat('EEE, MMM d, yyyy').format(widget.bookingDetails.startDate)}'),
-                    if (widget.bookingDetails.selectedTime != null)
-                      Text('Time: ${widget.bookingDetails.selectedTime}'),
-                    if (widget.bookingDetails.numberOfDays != null)
-                      Text('Days: ${widget.bookingDetails.numberOfDays}'),
-                    Text('Total Price: \$${widget.bookingDetails.totalAmount.toStringAsFixed(2)}'),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Rules and Regulations:',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '1. All bookings are subject to availability.',
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    const Text(
-                      '2. Cancellation policy varies by establishment.',
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    const Text(
-                      '3. Please carry a valid ID proof for check-in.',
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    const Text(
-                      '4. Any damages to property will be charged extra.',
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    const Text(
-                      '5. Management reserves the right to refuse service.',
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    // Add more rules as needed
-                  ],
-                ),
-              ),
-            ),
-            Row(
-              children: [
-                Checkbox(
-                  value: _rulesAgreed,
-                  onChanged: (bool? newValue) {
-                    setState(() {
-                      _rulesAgreed = newValue ?? false;
-                    });
-                  },
-                ),
-                const Flexible(
-                  child: Text(
-                    'I agree to the rules and regulations.',
-                    style: TextStyle(fontSize: 16),
+      appBar: AppBar(title: const Text('Confirm Booking')),
+      body: _establishment == null
+          ? const Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Booking Summary',
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _isBooking ? null : _confirmBooking, // Disable button when booking
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: _isBooking
-                    ? const CircularProgressIndicator(color: Colors.white) // Show loading indicator
-                    : const Text(
-                        'Confirm Booking',
-                        style: TextStyle(fontSize: 18),
+                  const SizedBox(height: 16),
+
+                  // Booking Details Card
+                  Card(
+                    elevation: 4,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.establishmentName,
+                            style: Theme.of(context).textTheme.titleLarge,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            widget.roomName,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              const Icon(Icons.calendar_today, size: 16),
+                              const SizedBox(width: 8),
+                              Text(
+                                'Check-in: ${DateFormat('MMM d, yyyy').format(widget.startDate)}',
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              const Icon(Icons.calendar_today, size: 16),
+                              const SizedBox(width: 8),
+                              Text(
+                                'Check-out: ${DateFormat('MMM d, yyyy').format(widget.endDate)}',
+                              ),
+                            ],
+                          ),
+                          if (widget.selectedTime != null) ...[
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                const Icon(Icons.access_time, size: 16),
+                                const SizedBox(width: 8),
+                                Text('Time: ${widget.selectedTime}'),
+                              ],
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text('Total Amount:'),
+                              Text(
+                                'LKR ${widget.totalAmount.toStringAsFixed(2)}',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Establishment Contact Info
+                  if (_establishment != null) ...[
+                    Text(
+                      'Contact Establishment',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    Card(
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _establishment!.name,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(_establishment!.address),
+                            const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    onPressed: () =>
+                                        _launchCaller(_establishment!.voiceNo),
+                                    icon: const Icon(Icons.call),
+                                    label: const Text('Call'),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.blue[600],
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    onPressed: () => _launchWhatsApp(
+                                      _establishment!.whatsappNo,
+                                    ),
+                                    icon: const Icon(Icons.chat),
+                                    label: const Text('WhatsApp'),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.green[600],
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+
+                  // Rules and Regulations
+                  Text(
+                    'Rules and Regulations',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 16),
+
+                  Card(
+                    elevation: 4,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (_establishment?.bookingRulesText != null &&
+                              _establishment!.bookingRulesText!.isNotEmpty)
+                            Text(
+                              _establishment!.bookingRulesText!,
+                              style: const TextStyle(height: 1.5),
+                            )
+                          else
+                            const Text(
+                              'Please follow the establishment rules and regulations.\n'
+                              '• Check-in time: 2:00 PM\n'
+                              '• Check-out time: 12:00 PM\n'
+                              '• No smoking inside rooms\n'
+                              '• No pets allowed\n'
+                              '• Please maintain silence after 10:00 PM',
+                              style: TextStyle(height: 1.5),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Agreement Checkbox
+                  Row(
+                    children: [
+                      Checkbox(
+                        value: _rulesAgreed,
+                        onChanged: (bool? newValue) {
+                          setState(() {
+                            _rulesAgreed = newValue ?? false;
+                          });
+                        },
+                      ),
+                      const Expanded(
+                        child: Text(
+                          'I agree to the rules and regulations and confirm this booking.',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Confirm Booking Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _confirmBooking,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        backgroundColor: Theme.of(context).primaryColor,
+                      ),
+                      child: _isLoading
+                          ? const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                CircularProgressIndicator(color: Colors.white),
+                                SizedBox(width: 12),
+                                Text('Confirming Booking...'),
+                              ],
+                            )
+                          : const Text(
+                              'Confirm Booking',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 }

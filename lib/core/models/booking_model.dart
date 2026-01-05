@@ -1,6 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-enum BookingStatus { pending, temporaryConfirm, confirmed, cancelled, checkedIn, checkedOut }
+enum BookingStatus {
+  pending,
+  temporaryConfirm,
+  confirmed,
+  cancelled,
+  checkedIn,
+  checkedOut,
+}
 
 extension BookingStatusExtension on BookingStatus {
   String toShortString() {
@@ -48,6 +55,17 @@ class BookingModel {
   final bool rulesAgreed;
   final DateTime? updatedAt;
 
+  // New fields for enhanced day booking
+  final int? userElderCount;
+  final int? userChildCount;
+  final List<int>? childrenAges;
+  final int? extraHeadCount;
+  final double? extraHeadFee;
+  final double? totalBookingAmount;
+  final double? advanceAmount;
+  final String? nearestCity;
+  final String? district;
+
   BookingModel({
     required this.id,
     required this.userId,
@@ -68,6 +86,16 @@ class BookingModel {
     this.paySlipUrl,
     this.rulesAgreed = false,
     this.updatedAt,
+    // New fields
+    this.userElderCount,
+    this.userChildCount,
+    this.childrenAges,
+    this.extraHeadCount,
+    this.extraHeadFee,
+    this.totalBookingAmount,
+    this.advanceAmount,
+    this.nearestCity,
+    this.district,
   });
 
   Map<String, dynamic> toMap() {
@@ -82,6 +110,16 @@ class BookingModel {
       'totalAmount': totalAmount,
       'createdAt': Timestamp.fromDate(createdAt),
       'rulesAgreed': rulesAgreed,
+      // New fields for enhanced day booking
+      'userElderCount': userElderCount,
+      'userChildCount': userChildCount,
+      'childrenAges': childrenAges,
+      'extraHeadCount': extraHeadCount,
+      'extraHeadFee': extraHeadFee,
+      'totalBookingAmount': totalBookingAmount,
+      'advanceAmount': advanceAmount,
+      'nearestCity': nearestCity,
+      'district': district,
     };
     if (ownerUid != null) map['ownerUid'] = ownerUid;
     if (selectedTime != null) map['selectedTime'] = selectedTime;
@@ -123,6 +161,18 @@ class BookingModel {
       paySlipUrl: data['paySlipUrl'],
       rulesAgreed: data['rulesAgreed'] ?? false,
       updatedAt: data['updatedAt'] != null ? parseTs(data['updatedAt']) : null,
+      // New fields for enhanced day booking
+      userElderCount: data['userElderCount'],
+      userChildCount: data['userChildCount'],
+      childrenAges: (data['childrenAges'] as List<dynamic>?)
+          ?.map((age) => age as int)
+          .toList(),
+      extraHeadCount: data['extraHeadCount'],
+      extraHeadFee: (data['extraHeadFee'] as num?)?.toDouble(),
+      totalBookingAmount: (data['totalBookingAmount'] as num?)?.toDouble(),
+      advanceAmount: (data['advanceAmount'] as num?)?.toDouble(),
+      nearestCity: data['nearestCity'],
+      district: data['district'],
     );
   }
 
@@ -146,6 +196,16 @@ class BookingModel {
     String? paySlipUrl,
     bool? rulesAgreed,
     DateTime? updatedAt,
+    // New fields for enhanced day booking
+    int? userElderCount,
+    int? userChildCount,
+    List<int>? childrenAges,
+    int? extraHeadCount,
+    double? extraHeadFee,
+    double? totalBookingAmount,
+    double? advanceAmount,
+    String? nearestCity,
+    String? district,
   }) {
     return BookingModel(
       id: id ?? this.id,
@@ -167,6 +227,16 @@ class BookingModel {
       paySlipUrl: paySlipUrl ?? this.paySlipUrl,
       rulesAgreed: rulesAgreed ?? this.rulesAgreed,
       updatedAt: updatedAt ?? this.updatedAt,
+      // New fields for enhanced day booking
+      userElderCount: userElderCount ?? this.userElderCount,
+      userChildCount: userChildCount ?? this.userChildCount,
+      childrenAges: childrenAges ?? this.childrenAges,
+      extraHeadCount: extraHeadCount ?? this.extraHeadCount,
+      extraHeadFee: extraHeadFee ?? this.extraHeadFee,
+      totalBookingAmount: totalBookingAmount ?? this.totalBookingAmount,
+      advanceAmount: advanceAmount ?? this.advanceAmount,
+      nearestCity: nearestCity ?? this.nearestCity,
+      district: district ?? this.district,
     );
   }
 }

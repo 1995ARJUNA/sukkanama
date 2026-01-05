@@ -1,13 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import '../models/user_model.dart'; // Import the new user model
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
-    clientId: '492173817578-jl7q7cp772d153b2kdc73k660q74pugi.apps.googleusercontent.com',
-  );
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   User? get currentUser => _auth.currentUser;
@@ -33,7 +29,7 @@ class AuthService {
   Future<bool> isOwner() async {
     final user = currentUser;
     if (user == null) return false;
-    
+
     try {
       final doc = await _firestore.collection('users').doc(user.uid).get();
       if (doc.exists) {
@@ -58,7 +54,7 @@ class AuthService {
         password: password,
       );
       await credential.user?.updateDisplayName(displayName);
-      
+
       if (credential.user != null) {
         await _createUserDocument(
           uid: credential.user!.uid,
@@ -67,7 +63,7 @@ class AuthService {
           authProvider: 'email',
         );
       }
-      
+
       return credential;
     } catch (e) {
       throw _handleAuthException(e);
@@ -94,41 +90,11 @@ class AuthService {
   }
 
   Future<UserCredential> signInWithGoogle() async {
-    try {
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) {
-        throw FirebaseAuthException(
-          code: 'CANCELLED',
-          message: 'Google sign-in was cancelled by the user',
-        );
-      }
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-      if (googleAuth.idToken == null) {
-        throw FirebaseAuthException(
-          code: 'MISSING_ID_TOKEN',
-          message: 'Failed to obtain ID token from Google',
-        );
-      }
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-      final userCredential = await _auth.signInWithCredential(credential);
-      
-      if (userCredential.user != null) {
-        await _createUserDocument(
-          uid: userCredential.user!.uid,
-          email: userCredential.user!.email!,
-          displayName: userCredential.user!.displayName,
-          photoURL: userCredential.user!.photoURL,
-          authProvider: 'google',
-        );
-      }
-
-      return userCredential;
-    } catch (e) {
-      throw _handleAuthException(e);
-    }
+    throw FirebaseAuthException(
+      code: 'GOOGLE_SIGNIN_DISABLED',
+      message:
+          'Google sign-in is temporarily disabled. Please use email sign-in.',
+    );
   }
 
   Future<void> _createUserDocument({
@@ -178,7 +144,6 @@ class AuthService {
 
   Future<void> signOut() async {
     try {
-      await _googleSignIn.signOut();
       await _auth.signOut();
     } catch (e) {
       throw _handleAuthException(e);
@@ -209,4 +174,3 @@ class AuthService {
     return Exception(e.toString());
   }
 }
-

@@ -7,7 +7,8 @@ class Establishment {
   final String regNo; // New: Registration Number
   final String? registrationDocUrl; // New: Registration Document URL
   final String verifiedStatus; // New: Verified Status
-  final String googleLocationAddress; // New: Descriptive address from Google Maps
+  final String
+  googleLocationAddress; // New: Descriptive address from Google Maps
   final double? latitude; // New: Latitude for Google Maps location
   final double? longitude; // New: Longitude for Google Maps location
   final String province;
@@ -41,6 +42,7 @@ class Establishment {
   final String? bankName;
   final String? bankBranch;
   final String approvalStatus;
+  final int? maxChildAge; // Maximum age accepted as child
 
   // View-specific fields
   int? availableRoomCount;
@@ -88,6 +90,7 @@ class Establishment {
     this.bankBranch,
     this.approvalStatus = 'pending',
     this.availableRoomCount,
+    this.maxChildAge,
   });
 
   factory Establishment.fromMap(Map<String, dynamic> map, String id) =>
@@ -121,10 +124,12 @@ class Establishment {
         foodAndBeveragesAvailable: map['foodAndBeveragesAvailable'] ?? false,
         menuCardUrl: map['menuCardUrl'],
         extraHeadFee: (map['extraHeadFee'] as num?)?.toDouble() ?? 0.0,
-        bookingAdvancePercentage: (map['bookingAdvancePercentage'] as num?)?.toDouble() ?? 0.0,
+        bookingAdvancePercentage:
+            (map['bookingAdvancePercentage'] as num?)?.toDouble() ?? 0.0,
         bookingWindowDays: map['bookingWindowDays'] ?? 30,
         cancellationPolicyDays: map['cancellationPolicyDays'] ?? 0,
-        cancellationRefundPercentage: (map['cancellationRefundPercentage'] as num?)?.toDouble() ?? 0.0,
+        cancellationRefundPercentage:
+            (map['cancellationRefundPercentage'] as num?)?.toDouble() ?? 0.0,
         bookingRulesText: map['bookingRulesText'],
         bookingRulesUrl: map['bookingRulesUrl'],
         extraFacilities: map['extraFacilities'],
@@ -135,46 +140,46 @@ class Establishment {
       );
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'address': address,
-        'ownerUid': ownerUid,
-        'type': type, // New
-        'regNo': regNo, // New
-        'registrationDocUrl': registrationDocUrl, // New
-        'verifiedStatus': verifiedStatus, // New
-        'googleLocationAddress': googleLocationAddress, // New
-        'latitude': latitude, // New
-        'longitude': longitude, // New
-        'province': province,
-        'district': district,
-        'nearestTown': nearestTown, // New
-        'voiceNo': voiceNo, // New
-        'whatsappNo': whatsappNo, // New
-        'landlineNo': landlineNo, // New
-        'email': email, // New
-        'images': images,
-        'bookingType': bookingType,
-        'dayBookingCheckinTime': dayBookingCheckinTime,
-        'dayBookingCheckoutTime': dayBookingCheckoutTime,
-        'hourlyBookingStartTime': hourlyBookingStartTime,
-        'hourlyBookingEndTime': hourlyBookingEndTime,
-        'maintenanceTime': maintenanceTime,
-        'canBookRoomsSeparately': canBookRoomsSeparately,
-        'foodAndBeveragesAvailable': foodAndBeveragesAvailable,
-        'menuCardUrl': menuCardUrl,
-        'extraHeadFee': extraHeadFee,
-        'bookingAdvancePercentage': bookingAdvancePercentage,
-        'bookingWindowDays': bookingWindowDays,
-        'cancellationPolicyDays': cancellationPolicyDays,
-        'cancellationRefundPercentage': cancellationRefundPercentage,
-        'bookingRulesText': bookingRulesText,
-        'bookingRulesUrl': bookingRulesUrl,
-        'extraFacilities': extraFacilities,
-        'bankAccountNumber': bankAccountNumber,
-        'bankName': bankName,
-        'bankBranch': bankBranch,
-        'approvalStatus': approvalStatus,
-      };
+    'name': name,
+    'address': address,
+    'ownerUid': ownerUid,
+    'type': type, // New
+    'regNo': regNo, // New
+    'registrationDocUrl': registrationDocUrl, // New
+    'verifiedStatus': verifiedStatus, // New
+    'googleLocationAddress': googleLocationAddress, // New
+    'latitude': latitude, // New
+    'longitude': longitude, // New
+    'province': province,
+    'district': district,
+    'nearestTown': nearestTown, // New
+    'voiceNo': voiceNo, // New
+    'whatsappNo': whatsappNo, // New
+    'landlineNo': landlineNo, // New
+    'email': email, // New
+    'images': images,
+    'bookingType': bookingType,
+    'dayBookingCheckinTime': dayBookingCheckinTime,
+    'dayBookingCheckoutTime': dayBookingCheckoutTime,
+    'hourlyBookingStartTime': hourlyBookingStartTime,
+    'hourlyBookingEndTime': hourlyBookingEndTime,
+    'maintenanceTime': maintenanceTime,
+    'canBookRoomsSeparately': canBookRoomsSeparately,
+    'foodAndBeveragesAvailable': foodAndBeveragesAvailable,
+    'menuCardUrl': menuCardUrl,
+    'extraHeadFee': extraHeadFee,
+    'bookingAdvancePercentage': bookingAdvancePercentage,
+    'bookingWindowDays': bookingWindowDays,
+    'cancellationPolicyDays': cancellationPolicyDays,
+    'cancellationRefundPercentage': cancellationRefundPercentage,
+    'bookingRulesText': bookingRulesText,
+    'bookingRulesUrl': bookingRulesUrl,
+    'extraFacilities': extraFacilities,
+    'bankAccountNumber': bankAccountNumber,
+    'bankName': bankName,
+    'bankBranch': bankBranch,
+    'approvalStatus': approvalStatus,
+  };
 
   Establishment copyWith({
     String? id,
